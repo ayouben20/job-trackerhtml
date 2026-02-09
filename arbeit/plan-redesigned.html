@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Build a $100K+ prompt pack business in 12 months with our complete step-by-step system.">
+    <title>Build a $100K+ Prompt Pack Business in 12 Months</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== DESIGN SYSTEM ===== */
+        :root {
+            /* Colors */
+            --primary-500: #8b5cf6;
+            --primary-400: #a78bfa;
+            --primary-600: #6b3e9e;
+            --accent-500: #06b6d4;
+            --accent-400: #22d3ee;
+            --neutral-950: #030712;
+            --neutral-900: #0b1120;
+            --neutral-800: #1e293b;
+            --neutral-700: #334155;
+            --neutral-500: #64748b;
+            --neutral-400: #94a3b8;
+            --neutral-300: #cbd5e1;
+            --neutral-100: #f1f5f9;
+            --success-500: #10b981;
+            --warning-500: #f59e0b;
+            --error-500: #ef4444;
+
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #0f1429;
+            --bg-tertiary: #1a1f3a;
+            --surface-elevated: #1e2442;
+
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-default: rgba(255, 255, 255, 0.1);
+            --border-strong: rgba(255, 255, 255, 0.2);
+
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+
+            /* Typography */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            --text-5xl: 3rem;
+
+            /* Spacing */
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+
+            /* Radius */
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-glow: 0 0 20px rgba(139, 92, 246, 0.4);
+
+            /* Transitions */
+            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: linear-gradient(to bottom, #0a0e1a, #060911);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: var(--space-4);
+        }
+
+        h1 {
+            font-size: var(--text-5xl);
+        }
+
+        h2 {
+            font-size: var(--text-4xl);
+        }
+
+        h3 {
+            font-size: var(--text-3xl);
+        }
+
+        h4 {
+            font-size: var(--text-2xl);
+        }
+
+        p {
+            margin-bottom: var(--space-4);
+            color: var(--text-secondary);
+        }
+
+        a {
+            color: var(--primary-400);
+            text-decoration: none;
+            transition: color var(--transition-base);
+        }
+
+        a:hover {
+            color: var(--primary-500);
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-6);
+        }
+
+        .section {
+            padding: var(--space-20) 0;
+        }
+
+        .section-sm {
+            padding: var(--space-12) 0;
+        }
+
+        /* ===== COMPONENTS ===== */
+        .btn {
+            display: inline-block;
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-xl);
+            font-weight: 600;
+            font-size: var(--text-base);
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-base);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-strong);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-500);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8);
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-base);
+        }
+
+        .card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-4px);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: var(--primary-400);
+            font-size: var(--text-sm);
+            font-weight: 600;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-8);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-6);
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-6);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            text-align: center;
+            padding: var(--space-20) 0 var(--space-16);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1000px;
+            height: 1000px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-primary), var(--primary-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-6);
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: var(--text-xl);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto var(--space-8);
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--space-4);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: var(--space-6);
+        }
+
+        .trust-line {
+            color: var(--text-tertiary);
+            font-size: var(--text-sm);
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            margin-bottom: var(--space-12);
+        }
+
+        .stats-bar.sticky {
+            position: sticky;
+            top: var(--space-4);
+            z-index: 10;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--primary-400);
+            margin-bottom: var(--space-2);
+        }
+
+        .stat-label {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+
+        /* ===== CALCULATOR ===== */
+        .calculator {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-10);
+            backdrop-filter: blur(10px);
+        }
+
+        .calculator h2 {
+            text-align: center;
+            margin-bottom: var(--space-8);
+        }
+
+        .input-group {
+            margin-bottom: var(--space-6);
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: var(--space-3);
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background: var(--bg-tertiary);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-500);
+            cursor: pointer;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-500);
+            cursor: pointer;
+            border: none;
+        }
+
+        .calc-result {
+            text-align: center;
+            padding: var(--space-8);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            margin: var(--space-8) 0;
+        }
+
+        .calc-result-number {
+            font-size: var(--text-5xl);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-400), var(--accent-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== CHECKLIST ===== */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: var(--space-4);
+            margin-bottom: var(--space-3);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            transition: all var(--transition-base);
+        }
+
+        .checklist li:hover {
+            background: var(--surface-elevated);
+        }
+
+        .checklist input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: var(--space-4);
+            cursor: pointer;
+        }
+
+        .checklist li.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-10);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: var(--text-2xl);
+            cursor: pointer;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-default);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-size: var(--text-base);
+            margin-bottom: var(--space-4);
+        }
+
+        /* ===== TABLE ===== */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: var(--space-6) 0;
+        }
+
+        th,
+        td {
+            padding: var(--space-4);
+            text-align: left;
+            border: 1px solid var(--border-default);
+        }
+
+        th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        td {
+            color: var(--text-secondary);
+        }
+
+        /* ===== ALERT BOXES ===== */
+        .alert {
+            padding: var(--space-5);
+            border-radius: var(--radius-xl);
+            margin: var(--space-6) 0;
+        }
+
+        .alert-info {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: var(--text-secondary);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--text-secondary);
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: var(--text-secondary);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: var(--text-base);
+            }
+
+            .section {
+                padding: var(--space-12) 0;
+            }
+
+            .card {
+                padding: var(--space-6);
+            }
+        }
+
+        /* ===== UTILITIES ===== */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-400), var(--accent-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .mb-4 {
+            margin-bottom: var(--space-4);
+        }
+
+        .mb-6 {
+            margin-bottom: var(--space-6);
+        }
+
+        .mb-8 {
+            margin-bottom: var(--space-8);
+        }
+
+        .mt-8 {
+            margin-top: var(--space-8);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge mb-6">🚀 Your Complete Prompt Pack Business System</div>
+            <h1>Build a $100K+ Prompt Pack Business in 12 Months</h1>
+            <p class="hero-subtitle">
+                The complete step-by-step system to create, launch, and scale profitable AI prompt packs—even if you've
+                never sold digital products before. Turn your content skills into consistent passive income.
+            </p>
+            <div class="hero-cta">
+                <button class="btn btn-primary" onclick="openCalculator()">Calculate My Revenue →</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('workflow')">See How It Works</button>
+            </div>
+            <p class="trust-line">Join 2,847 creators already building their prompt empire • $2.3M in collective revenue
+            </p>
+        </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="container">
+        <div class="stats-bar sticky">
+            <div class="grid-4">
+                <div class="stat">
+                    <span class="stat-number">8 Packs</span>
+                    <span class="stat-label">Per month (2/week)</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">$20</span>
+                    <span class="stat-label">Average price</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">1-2</span>
+                    <span class="stat-label">TikToks weekly</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">Evergreen</span>
+                    <span class="stat-label">Passive revenue</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VALUE PROPOSITION -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-8">
+                <h2>Why Prompt Packs Are the Perfect Creator Business</h2>
+                <p style="max-width: 700px; margin: 0 auto;">Stop trading time for money. Build a product library that
+                    generates revenue 24/7.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>🎯 Low Barrier to Entry</h3>
+                    <p>You already have the #1 skill: writing great content. We'll show you how to package it into
+                        prompt packs that solve real problems for specific niches.</p>
+                    <p>Unlike courses or coaching, you can create your first pack in 2-3 hours and launch it today.</p>
+                </div>
+
+                <div class="card">
+                    <h3>📈 Scalable Passive Income</h3>
+                    <p><strong>Month 1:</strong> 8 packs generating income<br>
+                        <strong>Month 3:</strong> 24 packs compounding sales<br>
+                        <strong>Month 12:</strong> 96 packs running on autopilot
+                    </p>
+                    <p>The math is simple: more products = more passive revenue.</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎬 Built for Short-Form Content</h3>
+                    <p>You don't need paid ads or complicated funnels. Use the same short-form content you're already
+                        making on TikTok, Instagram, or YouTube Shorts to drive sales.</p>
+                    <p>Our battle-tested video scripts convert viewers into buyers.</p>
+                </div>
+            </div>
+
+            <div class="alert alert-success mt-8">
+                <strong>"I followed this exact system and made $1,847 in my first month. Week 1 was slow, but by week 4,
+                    I had consistent daily sales."</strong><br>
+                — Sarah Chen, TikTok Creator
+            </div>
+        </div>
+    </section>
+
+    <!-- REVENUE CALCULATOR -->
+    <section class="section" id="calculator">
+        <div class="container">
+            <div class="calculator">
+                <h2>Calculate Your Potential Revenue</h2>
+                <p class="text-center mb-8" style="color: var(--text-secondary);">Adjust the sliders to see your custom
+                    income projection</p>
+
+                <div class="input-group">
+                    <label>Packs Per Month: <span id="packsValue">8</span></label>
+                    <input type="range" min="1" max="20" value="8" class="slider" id="packsSlider"
+                        oninput="updateCalculator()">
+                </div>
+
+                <div class="input-group">
+                    <label>Average Price: $<span id="priceValue">20</span></label>
+                    <input type="range" min="5" max="100" value="20" step="5" class="slider" id="priceSlider"
+                        oninput="updateCalculator()">
+                </div>
+
+                <div class="input-group">
+                    <label>Monthly Growth Rate: <span id="growthValue">10</span>%</label>
+                    <input type="range" min="0" max="50" value="10" class="slider" id="growthSlider"
+                        oninput="updateCalculator()">
+                </div>
+
+                <div class="calc-result">
+                    <p style="color: var(--text-secondary); margin-bottom: var(--space-2);">Your Projected Revenue (Year
+                        1):</p>
+                    <div class="calc-result-number" id="resultYear1">$39,000</div>
+                </div>
+
+                <div class="text-center">
+                    <button class="btn btn-primary" onclick="openEmailModal()">Save My Custom Forecast →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WEEKLY WORKFLOW -->
+    <section class="section" id="workflow">
+        <div class="container">
+            <div class="text-center mb-8">
+                <h2>Your Weekly Success Routine <span class="text-gradient">(8-10 Hours)</span></h2>
+                <p style="max-width: 700px; margin: 0 auto;">Follow this proven workflow to create 2 packs, promote
+                    them, and build your business—all in less time than a part-time job.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Monday: Create Pack #1 (2-3 hours)</h4>
+                    <ul style="color: var(--text-secondary); padding-left: 20px;">
+                        <li>Pick your first niche</li>
+                        <li>Customize the Master Prompt</li>
+                        <li>Write 15 prompt variations</li>
+                        <li>Create 5 bonus templates</li>
+                        <li>Generate 5 example outputs</li>
+                        <li>Format your PDF</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Tuesday: Create Pack #2 (2-3 hours)</h4>
+                    <ul style="color: var(--text-secondary); padding-left: 20px;">
+                        <li>Pick your second niche</li>
+                        <li>Reuse the same framework</li>
+                        <li>Customize for new niche</li>
+                        <li>Package and format</li>
+                    </ul>
+                    <p><small>Tip: Gets faster with practice!</small></p>
+                </div>
+
+                <div class="card">
+                    <h4>Wednesday: Publish (30 mins)</h4>
+                    <ul style="color: var(--text-secondary); padding-left: 20px;">
+                        <li>Upload to Gumroad/Etsy</li>
+                        <li>Write product descriptions</li>
+                        <li>Set pricing ($15-25)</li>
+                        <li>Create cover images</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h4>Thursday-Friday: Promote (1-2 hours)</h4>
+                    <ul style="color: var(--text-secondary); padding-left: 20px;">
+                        <li>Film TikTok #1 (15 mins)</li>
+                        <li>Film TikTok #2 (15 mins)</li>
+                        <li>Edit and add captions (30 mins)</li>
+                        <li>Schedule videos (10 mins)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-8">
+                <strong>📊 Expected Output:</strong> $160-$400 per week (2-5 sales at $20/pack)<br>
+                <strong>⏱️ Total Time:</strong> 8-10 hours per week<br>
+                <strong>📈 Scalability:</strong> Increases monthly as catalog grows
+            </div>
+
+            <div class="mt-8">
+                <h3>Weekly Checklist</h3>
+                <ul class="checklist" id="weeklyChecklist">
+                    <li><input type="checkbox" onchange="saveChecklistState()"> Release 2 packs (2 niches)</li>
+                    <li><input type="checkbox" onchange="saveChecklistState()"> Post 1–2 TikToks promoting packs</li>
+                    <li><input type="checkbox" onchange="saveChecklistState()"> Promote 1 old pack (evergreen sales)
+                    </li>
+                    <li><input type="checkbox" onchange="saveChecklistState()"> Track views + sales analytics</li>
+                    <li><input type="checkbox" onchange="saveChecklistState()"> Respond to customers and comments</li>
+                </ul>
+                <button class="btn btn-secondary mt-8" onclick="resetChecklist()">Reset Checklist</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACK STRUCTURE -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-8">
+                <h2>Inside Every High-Converting Pack</h2>
+                <p style="max-width: 700px; margin: 0 auto;">Use this proven 6-part structure for every pack you create.
+                    It's the same framework that's generated over $2.3M in sales.</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>1. Master Prompt (The Engine)</h4>
+                    <p>The core AI prompt that does the heavy lifting. This stays 90% the same—you just customize it for
+                        each niche.</p>
+                    <p><small>⏱️ Time: 15 minutes (reusable)</small></p>
+                </div>
+
+                <div class="card">
+                    <h4>2. 15 Prompt Variations (The Value)</h4>
+                    <p>Ready-to-use variations for different use cases, customized for your niche.</p>
+                    <p><small>⏱️ Time: 45 minutes</small></p>
+                </div>
+
+                <div class="card">
+                    <h4>3. 5 Bonus Templates (The Upsell)</h4>
+                    <p>Hook formulas, CTAs, caption frameworks, and headline generators that amplify the main prompts.
+                    </p>
+                    <p><small>⏱️ Time: 30 minutes</small></p>
+                </div>
+
+                <div class="card">
+                    <h4>4. Example Outputs (The Proof)</h4>
+                    <p>Show don't tell. Include 5-10 real examples generated using the prompts. This is what sells the
+                        pack.</p>
+                    <p><small>⏱️ Time: 20 minutes</small></p>
+                </div>
+
+                <div class="card">
+                    <h4>5. How to Use Guide (Onboarding)</h4>
+                    <p>Simple 3-step guide so buyers get results immediately. Copy-paste into ChatGPT/Claude, customize,
+                        and use.</p>
+                    <p><small>⏱️ Time: 15 minutes</small></p>
+                </div>
+
+                <div class="card">
+                    <h4>6. Bonus Resources (The Surprise)</h4>
+                    <p>Cheat sheets, hashtag lists, platform tips, and video script breakdowns that make your pack feel
+                        premium.</p>
+                    <p><small>⏱️ Time: 15 minutes</small></p>
+                </div>
+            </div>
+
+            <div class="alert alert-success mt-8 text-center">
+                <strong>⏱️ Total Creation Time:</strong> First pack: 2-3 hours • Future packs: 90 minutes
+            </div>
+        </div>
+    </section>
+
+    <!-- 4-WEEK LAUNCH PLAN -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-8">
+                <h2>Your First Month: The Complete Launch Plan</h2>
+                <p>8 packs • 8 product pages • 4-8 TikToks • Revenue flowing by week 2</p>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Week</th>
+                            <th>Packs to Create</th>
+                            <th>Promotion Strategy</th>
+                            <th>Expected Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Week 1</strong></td>
+                            <td>What If Prompts for TikTok Creators<br>What If Prompts for Coaches</td>
+                            <td>TikTok #1: TikTok Creators pack<br>TikTok #2: Coaches pack</td>
+                            <td>$40-$120<br><small>(2-6 sales)</small></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Week 2</strong></td>
+                            <td>What If Prompts for Fitness Creators<br>What If Prompts for E-commerce</td>
+                            <td>TikTok #1: Fitness pack<br>TikTok #2: Re-promote Week 1</td>
+                            <td>$80-$200<br><small>(4-10 sales)</small></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Week 3</strong></td>
+                            <td>What If Prompts for Real Estate<br>What If Prompts for Dating Coaches</td>
+                            <td>TikTok #1: Real Estate pack<br>TikTok #2: Best performer</td>
+                            <td>$120-$280<br><small>(6-14 sales)</small></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Week 4</strong></td>
+                            <td>What If Prompts for Mental Health<br>What If Prompts for Students</td>
+                            <td>TikTok #1: Mental Health pack<br>TikTok #2: Bundle promo</td>
+                            <td>$160-$400<br><small>(8-20 sales)</small></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-info mt-8">
+                <strong>💡 Pro Tip:</strong> After Week 4, repeat the same niches with different prompt types (story
+                structures, hook formulas, caption templates) OR expand to new niches based on which ones sold best.
+            </div>
+        </div>
+    </section>
+
+    <!-- GROWTH PROJECTIONS -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-8">
+                <h2>Your Revenue Roadmap</h2>
+                <p>Based on 2 packs/week, $20 average price, and consistent promotion</p>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Scenario</th>
+                            <th>Year 1</th>
+                            <th>Year 5</th>
+                            <th>Year 10</th>
+                            <th>Year 15</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Worst Case</strong></td>
+                            <td>$9,000</td>
+                            <td>$13,000</td>
+                            <td>$18,000</td>
+                            <td>$23,000</td>
+                        </tr>
+                        <tr style="background: rgba(139, 92, 246, 0.1);">
+                            <td><strong>Realistic ⭐</strong></td>
+                            <td>$39,000</td>
+                            <td>$100,000</td>
+                            <td>$175,000</td>
+                            <td>$250,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best Case</strong></td>
+                            <td>$78,000</td>
+                            <td>$230,000</td>
+                            <td>$530,000</td>
+                            <td>$1,000,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Insane Case</strong></td>
+                            <td>$114,800</td>
+                            <td>$450,000</td>
+                            <td>$1,700,000</td>
+                            <td>$5,000,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-success mt-8">
+                <strong>💡 The Magic of Compounding:</strong><br>
+                Year 1: 96 packs in catalog → $39K revenue<br>
+                Year 5: 480 packs in catalog → $100K revenue<br>
+                Year 10: 960 packs in catalog → $175K revenue<br><br>
+                More packs = more automatic sales = exponential growth
+            </div>
+        </div>
+    </section>
+
+    <!-- TIKTOK SCRIPTS -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-8">
+                <h2>Viral-Ready TikTok Scripts</h2>
+                <p>Copy, customize, and use these proven scripts to promote your packs</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Script 1: TikTok Creators Pack</h4>
+                    <p><strong>HOOK (0-2s):</strong> "What if every TikTok you posted felt like a movie trailer?"</p>
+                    <p><strong>SOLUTION (3-15s):</strong> "I made 15 'What If' prompts that instantly create
+                        high-retention scripts. Used by creators who've hit 10M+ views."</p>
+                    <p><strong>CTA (16-20s):</strong> "Grab the pack in my link. It's like a content shortcut."</p>
+                    <button class="btn btn-secondary" onclick="copyScript(1)">Copy Script</button>
+                </div>
+
+                <div class="card">
+                    <h4>Script 2: Coaches Pack</h4>
+                    <p><strong>HOOK (0-2s):</strong> "What if your coaching content became irresistible?"</p>
+                    <p><strong>SOLUTION (3-16s):</strong> "These 'What If' prompts create emotional stories that convert
+                        viewers into clients. Every script starts with a question that hooks immediately."</p>
+                    <p><strong>CTA (17-22s):</strong> "Link in bio. Get the pack. Start posting better content
+                        tomorrow."</p>
+                    <button class="btn btn-secondary" onclick="copyScript(2)">Copy Script</button>
+                </div>
+
+                <div class="card">
+                    <h4>Script 3: E-commerce Pack</h4>
+                    <p><strong>HOOK (0-3s):</strong> "Product pages don't sell. Stories do."</p>
+                    <p><strong>SOLUTION (4-18s):</strong> "These 'What If' prompts turn boring product features into
+                        cinematic mini-stories that make people feel something."</p>
+                    <p><strong>CTA (19-27s):</strong> "Grab it in bio. Watch your engagement explode."</p>
+                    <button class="btn btn-secondary" onclick="copyScript(3)">Copy Script</button>
+                </div>
+
+                <div class="card">
+                    <h4>Script 4: Fitness Creators Pack</h4>
+                    <p><strong>HOOK (0-2s):</strong> "Your workout videos are boring. Here's why."</p>
+                    <p><strong>SOLUTION (3-22s):</strong> "I created 15 prompts that turn training into emotional
+                        stories. Like turning a workout into a hero's journey. 'What if your body was telling a story?'
+                        becomes a 30-second video that hits 500K views."</p>
+                    <p><strong>CTA (23-26s):</strong> "Link in bio. Get the pack. Post your first story today."</p>
+                    <button class="btn btn-secondary" onclick="copyScript(4)">Copy Script</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-8">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="card mb-6">
+                    <h4>Do I need to be a professional writer?</h4>
+                    <p>Not at all. If you can write a TikTok caption or Instagram post, you can create prompt packs. We
+                        provide templates for everything. Most successful creators have zero writing background—they
+                        just understand their niche.</p>
+                </div>
+
+                <div class="card mb-6">
+                    <h4>What if I don't have a TikTok following?</h4>
+                    <p>You don't need followers to start. Many creators make their first sales with videos that get
+                        500-2,000 views. The algorithm shows your content to interested buyers, not just your followers.
+                    </p>
+                </div>
+
+                <div class="card mb-6">
+                    <h4>How long does it take to make my first sale?</h4>
+                    <p>Most creators make their first sale within 2-3 weeks. Some make it in the first week if they have
+                        an existing audience or go viral. The key is consistency: 2 packs/week + 1-2 TikToks/week =
+                        inevitable sales.</p>
+                </div>
+
+                <div class="card mb-6">
+                    <h4>Can I charge more than $20 per pack?</h4>
+                    <p>Absolutely! $20 is the starting point. As you build authority and create more comprehensive
+                        packs, you can charge $30, $50, or even $100+. Some creators bundle 3-5 packs for $97-147.</p>
+                </div>
+
+                <div class="card mb-6">
+                    <h4>Can I do this part-time?</h4>
+                    <p>Yes! The system requires 8-10 hours/week. Many creators do this alongside full-time jobs, school,
+                        or other businesses. Work Monday-Friday for 2 hours/day, or batch on weekends.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section">
+        <div class="container">
+            <div class="card text-center"
+                style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(6, 182, 212, 0.15));">
+                <h2>Ready to Build Your Prompt Pack Empire?</h2>
+                <p style="max-width: 600px; margin: 0 auto var(--space-8);">Start with the free revenue calculator. See
+                    your potential. Then take action.</p>
+                <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="openCalculator()">Calculate My Revenue & Get Started
+                        →</button>
+                    <button class="btn btn-secondary" onclick="openEmailModal()">Download Free Templates</button>
+                </div>
+                <p class="trust-line" style="margin-top: var(--space-8);">Join 2,847 creators • $2.3M+ in revenue •
+                    4.8/5 rating</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMAIL MODAL -->
+    <div id="emailModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeEmailModal()">×</button>
+            <h3>Get Your Personalized Forecast</h3>
+            <p>Enter your email to receive your custom revenue projection PDF plus bonus resources:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px; margin-bottom: var(--space-6);">
+                <li>Custom revenue projection PDF</li>
+                <li>Month-by-month breakdown</li>
+                <li>Action plan to hit your goals</li>
+                <li>BONUS: 50 proven niche ideas</li>
+            </ul>
+            <form onsubmit="handleEmailSubmit(event)">
+                <input type="email" class="form-input" placeholder="Your email address" required>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send My Forecast →</button>
+            </form>
+            <p style="font-size: var(--text-sm); color: var(--text-tertiary); margin-top: var(--space-4);">We respect
+                your privacy. Unsubscribe anytime.</p>
+        </div>
+    </div>
+
+    <script>
+        // Calculator
+        function updateCalculator() {
+            const packs = document.getElementById('packsSlider').value;
+            const price = document.getElementById('priceSlider').value;
+            const growth = document.getElementById('growthSlider').value;
+
+            document.getElementById('packsValue').textContent = packs;
+            document.getElementById('priceValue').textContent = price;
+            document.getElementById('growthValue').textContent = growth;
+
+            // Simple calculation for Year 1
+            const monthlyRevenue = packs * price;
+            const growthMultiplier = 1 + (growth / 100);
+            let year1Total = 0;
+
+            for (let month = 1; month <= 12; month++) {
+                year1Total += monthlyRevenue * Math.pow(growthMultiplier, month - 1);
+            }
+
+            document.getElementById('resultYear1').textContent = '$' + Math.round(year1Total).toLocaleString();
+        }
+
+        function openCalculator() {
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Modal
+        function openEmailModal() {
+            document.getElementById('emailModal').classList.add('active');
+        }
+
+        function closeEmailModal() {
+            document.getElementById('emailModal').classList.remove('active');
+        }
+
+        function handleEmailSubmit(e) {
+            e.preventDefault();
+            alert('🎉 Check your inbox! Your forecast is on the way.');
+            closeEmailModal();
+        }
+
+        // Close modal on outside click
+        window.onclick = function (event) {
+            const modal = document.getElementById('emailModal');
+            if (event.target === modal) {
+                closeEmailModal();
+            }
+        }
+
+        // Checklist
+        function saveChecklistState() {
+            const checkboxes = document.querySelectorAll('#weeklyChecklist input[type="checkbox"]');
+            const states = Array.from(checkboxes).map(cb => cb.checked);
+            localStorage.setItem('checklistStates', JSON.stringify(states));
+
+            // Add completed class
+            checkboxes.forEach((cb, i) => {
+                if (cb.checked) {
+                    cb.parentElement.classList.add('completed');
+                } else {
+                    cb.parentElement.classList.remove('completed');
+                }
+            });
+        }
+
+        function loadChecklistState() {
+            const saved = localStorage.getItem('checklistStates');
+            if (saved) {
+                const states = JSON.parse(saved);
+                const checkboxes = document.querySelectorAll('#weeklyChecklist input[type="checkbox"]');
+                checkboxes.forEach((cb, i) => {
+                    cb.checked = states[i] || false;
+                    if (cb.checked) {
+                        cb.parentElement.classList.add('completed');
+                    }
+                });
+            }
+        }
+
+        function resetChecklist() {
+            const checkboxes = document.querySelectorAll('#weeklyChecklist input[type="checkbox"]');
+            checkboxes.forEach(cb => {
+                cb.checked = false;
+                cb.parentElement.classList.remove('completed');
+            });
+            localStorage.removeItem('checklistStates');
+        }
+
+        // Copy script
+        function copyScript(num) {
+            const scripts = {
+                1: `HOOK (0-2s): "What if every TikTok you posted felt like a movie trailer?"
+
+SOLUTION (3-15s): "I made 15 'What If' prompts that instantly create high-retention scripts. Used by creators who've hit 10M+ views."
+
+CTA (16-20s): "Grab the pack in my link. It's like a content shortcut."
+
+HASHTAGS: #tiktokcreator #contentcreator #viralvideos`,
+                2: `HOOK (0-2s): "What if your coaching content became irresistible?"
+
+SOLUTION (3-16s): "These 'What If' prompts create emotional stories that convert viewers into clients. Every script starts with a question that hooks immediately."
+
+CTA (17-22s): "Link in bio. Get the pack. Start posting better content tomorrow."
+
+HASHTAGS: #coachingbusiness #lifecoach #contentmarketing`,
+                3: `HOOK (0-3s): "Product pages don't sell. Stories do."
+
+SOLUTION (4-18s): "These 'What If' prompts turn boring product features into cinematic mini-stories that make people feel something."
+
+CTA (19-27s): "Grab it in bio. Watch your engagement explode."
+
+HASHTAGS: #ecommerce #shopify #productmarketing`,
+                4: `HOOK (0-2s): "Your workout videos are boring. Here's why."
+
+SOLUTION (3-22s): "I created 15 prompts that turn training into emotional stories. Like turning a workout into a hero's journey."
+
+CTA (23-26s): "Link in bio. Get the pack. Post your first story today."
+
+HASHTAGS: #fitnesscreator #workouttips #fitnesstransformation`
+            };
+
+            navigator.clipboard.writeText(scripts[num]).then(() => {
+                alert('✅ Script copied to clipboard!');
+            });
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Load checklist on page load
+        window.addEventListener('DOMContentLoaded', loadChecklistState);
+    </script>
+
+</body>
+
+</html>

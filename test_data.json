@@ -1,0 +1,250 @@
+[
+    {
+        "id": "1769850000000",
+        "company": "TechVision AI",
+        "title": "Senior Frontend Engineer",
+        "status": "Interviewing",
+        "priority": "High",
+        "salary": "$140,000 - $160,000",
+        "date": "2026-01-25",
+        "deadline": "2026-02-10",
+        "followUp": "2026-02-05",
+        "source": "LinkedIn",
+        "contact": {
+            "name": "Sarah Jenkins",
+            "email": "sarah.j@techvision.ai",
+            "phone": "+1 (555) 123-4567"
+        },
+        "tags": [
+            "Remote",
+            "React",
+            "AI"
+        ],
+        "notes": "Technical interview scheduled. Focus on system design.",
+        "createdAt": "2026-01-25T10:00:00.000Z",
+        "updatedAt": "2026-01-28T14:30:00.000Z"
+    },
+    {
+        "id": "1769763600000",
+        "company": "Nebula Cloud Systems",
+        "title": "Full Stack Developer",
+        "status": "Offer",
+        "priority": "High",
+        "salary": "$135,000",
+        "date": "2026-01-15",
+        "deadline": "",
+        "followUp": "",
+        "source": "Referral",
+        "contact": {
+            "name": "Mike Ross",
+            "email": "",
+            "phone": ""
+        },
+        "tags": [
+            "Hybrid",
+            "Node.js",
+            "Cloud"
+        ],
+        "notes": "Offer received! Benefits package looks great.",
+        "createdAt": "2026-01-15T09:15:00.000Z",
+        "updatedAt": "2026-01-30T11:00:00.000Z"
+    },
+    {
+        "id": "1769936400000",
+        "company": "GreenLeaf Solutions",
+        "title": "UI/UX Designer",
+        "status": "Applied",
+        "priority": "Medium",
+        "salary": "$90k - $110k",
+        "date": "2026-01-28",
+        "deadline": "2026-02-15",
+        "followUp": "2026-02-05",
+        "source": "Indeed",
+        "contact": {
+            "name": "",
+            "email": "",
+            "phone": ""
+        },
+        "tags": [
+            "Design System",
+            "Figma"
+        ],
+        "notes": "Submitted portfolio via their portal.",
+        "createdAt": "2026-01-28T16:45:00.000Z",
+        "updatedAt": "2026-01-28T16:45:00.000Z"
+    },
+    {
+        "id": "1769677200000",
+        "company": "Quantum FinTech",
+        "title": "Backend Go Developer",
+        "status": "Rejected",
+        "priority": "Medium",
+        "salary": "150000",
+        "date": "2026-01-10",
+        "deadline": "",
+        "followUp": "",
+        "source": "Company Site",
+        "contact": {
+            "name": "Recruiting Team",
+            "email": "careers@quantum.finance",
+            "phone": ""
+        },
+        "tags": [
+            "Go",
+            "Finance",
+            "Backend"
+        ],
+        "notes": "Rejected after coding challenge.",
+        "createdAt": "2026-01-10T11:20:00.000Z",
+        "updatedAt": "2026-01-15T09:00:00.000Z"
+    },
+    {
+        "id": "1769850000001",
+        "company": "StartUp Inc",
+        "title": "Founding Engineer",
+        "status": "Interviewing",
+        "priority": "High",
+        "salary": "120k + Optimal Equity",
+        "date": "2026-01-22",
+        "deadline": "",
+        "followUp": "2026-02-02",
+        "source": "Y Combinator",
+        "contact": {
+            "name": "Alex Founder",
+            "email": "alex@startup.io",
+            "phone": ""
+        },
+        "tags": [
+            "Startup",
+            "Full Stack",
+            "Equity"
+        ],
+        "notes": "Founder interview went really well.",
+        "createdAt": "2026-01-22T13:00:00.000Z",
+        "updatedAt": "2026-01-24T10:30:00.000Z"
+    },
+    {
+        "id": "1769936400001",
+        "company": "Legacy Corp",
+        "title": "Java Developer",
+        "status": "Applied",
+        "priority": "Low",
+        "salary": "$100,000",
+        "date": "2026-01-30",
+        "deadline": "2026-02-20",
+        "followUp": "",
+        "source": "Glassdoor",
+        "contact": {
+            "name": "",
+            "email": "",
+            "phone": ""
+        },
+        "tags": [
+            "Java",
+            "Legacy",
+            "Enterprise"
+        ],
+        "notes": "Backup option.",
+        "createdAt": "2026-01-30T15:10:00.000Z",
+        "updatedAt": "2026-01-30T15:10:00.000Z"
+    },
+    {
+        "id": "1769763600001",
+        "company": "BlueOcean Data",
+        "title": "Data Engineer",
+        "status": "Interviewing",
+        "priority": "Medium",
+        "salary": "$130k",
+        "date": "2026-01-18",
+        "deadline": "",
+        "followUp": "2026-02-04",
+        "source": "LinkedIn",
+        "contact": {
+            "name": "David Chen",
+            "email": "dchen@blueocean.data",
+            "phone": ""
+        },
+        "tags": [
+            "Python",
+            "Spark",
+            "Big Data"
+        ],
+        "notes": "Passed technical screen. Onsite soon.",
+        "createdAt": "2026-01-18T08:45:00.000Z",
+        "updatedAt": "2026-01-25T16:20:00.000Z"
+    },
+    {
+        "id": "1769936400002",
+        "company": "Pixel Perfect",
+        "title": "Product Designer",
+        "status": "Applied",
+        "priority": "High",
+        "salary": "$115,000 - $125,000",
+        "date": "2026-01-31",
+        "deadline": "",
+        "followUp": "2026-02-12",
+        "source": "Dribbble",
+        "contact": {
+            "name": "",
+            "email": "",
+            "phone": ""
+        },
+        "tags": [
+            "Design",
+            "Product",
+            "Creative"
+        ],
+        "notes": "Love their product style.",
+        "createdAt": "2026-01-31T19:30:00.000Z",
+        "updatedAt": "2026-01-31T19:30:00.000Z"
+    },
+    {
+        "id": "1769590800000",
+        "company": "SecureNet",
+        "title": "Security Analyst",
+        "status": "Rejected",
+        "priority": "Low",
+        "salary": "95000",
+        "date": "2026-01-05",
+        "deadline": "",
+        "followUp": "",
+        "source": "LinkedIn",
+        "contact": {
+            "name": "",
+            "email": "",
+            "phone": ""
+        },
+        "tags": [
+            "Security",
+            "Cyber"
+        ],
+        "notes": "Ghosted.",
+        "createdAt": "2026-01-05T10:00:00.000Z",
+        "updatedAt": "2026-01-12T09:00:00.000Z"
+    },
+    {
+        "id": "1770022800000",
+        "company": "RapidGrow Marketing",
+        "title": "Web Developer",
+        "status": "Applied",
+        "priority": "Medium",
+        "salary": "$80,000",
+        "date": "2026-02-01",
+        "deadline": "2026-02-14",
+        "followUp": "",
+        "source": "Local Job Board",
+        "contact": {
+            "name": "Lisa Wang",
+            "email": "lisa@rapidgrow.com",
+            "phone": ""
+        },
+        "tags": [
+            "WordPress",
+            "PHP",
+            "Agency"
+        ],
+        "notes": "Agency work.",
+        "createdAt": "2026-02-01T14:15:00.000Z",
+        "updatedAt": "2026-02-01T14:15:00.000Z"
+    }
+]

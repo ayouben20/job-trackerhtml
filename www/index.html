@@ -1,0 +1,4667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>JobTrack Pro Ultimate | Career Management System</title>
+
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <link rel="apple-touch-icon" href="./jobtrack_pro_icon_192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/png" href="./jobtrack_pro_icon_192.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Excel & PDF Libraries -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-tertiary: #94a3b8;
+            --border: #e2e8f0;
+            --shadow: rgba(15, 23, 42, 0.08);
+            --shadow-lg: rgba(15, 23, 42, 0.15);
+
+            --radius-sm: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --border: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --shadow-lg: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            overscroll-behavior-y: none;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            position: fixed;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        #app-root {
+            height: 100%;
+            width: 100%;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #app-root::-webkit-scrollbar {
+            display: none;
+            width: 0px;
+            background: transparent;
+        }
+
+        input,
+        textarea,
+        .editable,
+        [contenteditable="true"] {
+            user-select: text;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-tertiary);
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-text p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-icon:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px var(--shadow-lg);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        .trend-up {
+            color: var(--success);
+        }
+
+        .trend-down {
+            color: var(--danger);
+        }
+
+        /* Charts Section */
+        .charts-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px var(--shadow);
+            min-width: 0;
+            /* Important for grid responsiveness */
+            overflow: hidden;
+        }
+
+        .chart-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        /* Controls */
+        .controls {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.75rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        select {
+            padding: 0.75rem 2.5rem 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1.25rem;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background: var(--bg-secondary);
+            padding: 0.25rem;
+            border-radius: var(--radius-md);
+        }
+
+        .view-btn {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .view-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Job Grid */
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .job-card {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .job-company {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .job-title {
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .badge {
+            padding: 0.375rem 0.75rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-Applied {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--info);
+        }
+
+        .badge-Interviewing {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .badge-Offer {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .badge-Rejected {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        .priority-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.625rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .priority-High {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        .priority-Medium {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .priority-Low {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary);
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+        }
+
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tag {
+            padding: 0.25rem 0.625rem;
+            background: var(--bg-tertiary);
+            border-radius: 99px;
+            font-size: 0.6875rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.375rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-btn.delete:hover {
+            background: var(--danger);
+        }
+
+        /* Kanban View */
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .kanban-column {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            min-width: 300px;
+        }
+
+        .kanban-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+        }
+
+        .kanban-title {
+            font-weight: 700;
+            font-size: 0.9375rem;
+            color: var(--text-primary);
+        }
+
+        .kanban-count {
+            background: var(--bg-tertiary);
+            padding: 0.25rem 0.625rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .kanban-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-height: 200px;
+        }
+
+        /* List View */
+        .list-view {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .list-header {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 1fr 0.5fr;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--bg-secondary);
+            font-weight: 700;
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .list-row {
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr 1fr 0.5fr;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border);
+            align-items: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .list-row:hover {
+            background: var(--bg-secondary);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: scale(0.95);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        input,
+        textarea {
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 5rem;
+            right: 2rem;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .toast {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 25px var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast-error {
+            border-left: 4px solid var(--danger);
+        }
+
+        .toast-info {
+            border-left: 4px solid var(--info);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+            grid-column: 1 / -1;
+            /* Span full grid width if inside grid */
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .kanban-board {
+                grid-template-columns: repeat(4, 300px);
+                /* Fixed width cols for scroll */
+                overflow-x: auto;
+                padding-bottom: 1rem;
+                gap: 1rem;
+            }
+
+            /* Custom scrollbar for kanban */
+            .kanban-board::-webkit-scrollbar {
+                height: 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .header-content {
+                padding: 1rem;
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+
+            /* Stats shrink slightly */
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .stat-card {
+                padding: 1rem;
+            }
+
+            /* Charts stack */
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+
+            .job-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* List View Mobile Transformation */
+            .list-header {
+                display: none;
+            }
+
+            .list-row {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+                padding: 1rem;
+                border: 1px solid var(--border);
+                margin-bottom: 1rem;
+                border-radius: var(--radius-md);
+                background: var(--bg-primary);
+            }
+
+            .list-row>div {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            /* Add labels via pseudo-elements would require attribute mapping, 
+               so for simplicity we keep it simple or hide empty columns */
+
+            /* Modal Full Screen */
+            .modal {
+                width: 100%;
+                height: 100%;
+                max-width: 100%;
+                max-height: 100%;
+                border-radius: 0;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .modal-body {
+                flex: 1;
+                overflow-y: auto;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Settings Modal Mobile Fix */
+            .settings-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .settings-sidebar {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0.75rem;
+                gap: 0.5rem;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .settings-nav-item {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+                flex-shrink: 0;
+            }
+
+            .settings-content {
+                padding: 1rem;
+                overflow-y: auto;
+            }
+
+            /* Help Modal Mobile Fix */
+            .help-modal-content {
+                grid-template-columns: 1fr;
+            }
+
+            .guide-nav {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+        }
+
+        /* Prevent pull-to-refresh on mobile PWA */
+        body {
+            overscroll-behavior-y: none;
+        }
+
+        /* Command Palette Mobile */
+        @media (max-width: 600px) {
+            .command-palette {
+                top: 0;
+                left: 0;
+                transform: none;
+                width: 100%;
+                height: 100%;
+                max-width: none;
+                border-radius: 0;
+            }
+
+            .command-palette.active {
+                transform: none;
+            }
+        }
+
+        /* Hide by default utils */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Command Palette Base Styles */
+        .command-palette {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%) scale(0.95);
+            width: 90%;
+            max-width: 600px;
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+        }
+
+        .command-palette.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateX(-50%) scale(1);
+        }
+
+        .command-search {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .command-search input {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .command-search input:focus {
+            outline: none;
+        }
+
+        .command-results {
+            max-height: 60vh;
+            /* Better for mobile */
+            overflow-y: auto;
+        }
+
+        .command-item {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .command-item:hover,
+        .command-item.selected {
+            background: var(--bg-secondary);
+            border-left-color: var(--primary);
+        }
+
+        .command-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-tertiary);
+            color: var(--primary);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .command-text {
+            flex: 1;
+            min-width: 0;
+            /* Text truncation fix */
+        }
+
+        .command-text h4 {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9375rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .command-text p {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .command-kbd {
+            padding: 0.25rem 0.5rem;
+            background: var(--bg-tertiary);
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-left: auto;
+            flex-shrink: 0;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px var(--shadow);
+            padding-top: env(safe-area-inset-top);
+            /* iOS Notch support */
+        }
+
+        /* ... existing content ... */
+
+        /* Bulk Actions Bar */
+        .bulk-actions-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-primary);
+            border-top: 2px solid var(--primary);
+            padding: 1rem 2rem;
+            padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+            /* iOS Home Indicator */
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 -10px 40px var(--shadow-lg);
+            z-index: 999;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .bulk-actions-bar.active {
+            transform: translateY(0);
+        }
+
+        .bulk-count {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.125rem;
+        }
+
+        .job-card.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        /* Chart container fix */
+        .chart-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .chart-container-fix {
+            height: 300px !important;
+        }
+
+        /* --- Interview Focus Mode (Command Center) --- */
+        .focus-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 5000;
+            display: flex;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            color: white;
+            overflow: hidden;
+        }
+
+        .focus-mode.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .focus-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            width: 100%;
+            height: 100vh;
+        }
+
+        /* Sidebar (Info & Timer) */
+        .focus-sidebar {
+            background: rgba(30, 41, 59, 0.5);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem;
+            overflow-y: auto;
+        }
+
+        .focus-timer-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .focus-timer-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .timer-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .timer-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .focus-company {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .focus-title {
+            font-size: 1.125rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .focus-info-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+        }
+
+        .focus-info-card h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Main Area (Notes) */
+        .focus-main {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .focus-tabs {
+            display: none;
+            /* Desktop only */
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0 2rem;
+            gap: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .focus-notes-wrapper {
+            flex: 1;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            overflow-y: auto;
+        }
+
+        .focus-notes-editor {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            width: 100%;
+            height: 100%;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .focus-notes-editor::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .focus-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            z-index: 5001;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 1024px) {
+            .focus-layout {
+                grid-template-columns: 1fr;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .focus-sidebar {
+                width: 100%;
+                display: none;
+                /* Toggled via Tabs */
+                height: calc(100vh - 60px);
+            }
+
+            .focus-sidebar.active {
+                display: flex;
+            }
+
+            .focus-main {
+                display: none;
+            }
+
+            .focus-main.active {
+                display: flex;
+            }
+
+            .focus-tabs {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                z-index: 5002;
+                background: #1e293b;
+                justify-content: space-around;
+                padding: 0;
+                height: 60px;
+            }
+
+            .focus-tab {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.75rem;
+                color: rgba(255, 255, 255, 0.6);
+                cursor: pointer;
+            }
+
+            .focus-tab.active {
+                color: var(--primary);
+                background: rgba(255, 255, 255, 0.05);
+            }
+
+            .focus-tab i {
+                font-size: 1.25rem;
+                margin-bottom: 2px;
+            }
+
+            .focus-notes-wrapper {
+                padding: 2rem;
+                height: calc(100vh - 60px);
+            }
+
+            .focus-close {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+
+        /* Print Media */
+        @media print {
+            .focus-mode {
+                position: static;
+                background: white;
+                color: black;
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .focus-layout {
+                display: block;
+                height: auto;
+            }
+
+            .focus-sidebar {
+                background: white;
+                border: none;
+                padding: 0;
+                margin-bottom: 2rem;
+            }
+
+            .focus-main {
+                display: block;
+                height: auto;
+            }
+
+            .focus-notes-wrapper {
+                padding: 0;
+            }
+
+            .focus-timer-container,
+            .focus-close,
+            .focus-tabs {
+                display: none !important;
+            }
+        }
+
+        /* Duplicate Warning */
+        .duplicate-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 2px solid var(--warning);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .duplicate-warning i {
+            color: var(--warning);
+            font-size: 1.5rem;
+        }
+
+        .duplicate-warning-text h4 {
+            color: var(--warning);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .duplicate-warning-text p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* Undo Toast */
+        .undo-toast {
+            background: var(--bg-primary);
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 10px 40px var(--shadow-lg);
+        }
+
+        .undo-toast button {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .undo-toast button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Loading Screen */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--bg-tertiary);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            color: var(--text-secondary);
+            font-weight: 600;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ... existing loading styles ... */
+
+        /* --- Premium Settings Modal --- */
+        .settings-modal {
+            max-width: 900px;
+            width: 95%;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: var(--bg-primary);
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.5);
+        }
+
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+            /* Allow content to scroll */
+        }
+
+        /* Sidebar Styling */
+        .settings-sidebar {
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .settings-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-md);
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 500;
+            text-align: left;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .settings-nav-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-primary);
+        }
+
+        .settings-nav-item.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .settings-nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            bottom: 20%;
+            width: 3px;
+            background: var(--primary);
+            border-radius: 0 2px 2px 0;
+        }
+
+        /* Content Area */
+        .settings-content {
+            padding: 0;
+            overflow-y: auto;
+            background: var(--bg-primary);
+            scroll-behavior: smooth;
+        }
+
+        .settings-section {
+            padding: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .settings-section h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .settings-section p.section-sub {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .setting-info p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        /* Custom iOS Toggle */
+        .ios-toggle {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 30px;
+        }
+
+        .ios-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-track {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--bg-tertiary);
+            transition: .3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            border-radius: 34px;
+        }
+
+        .toggle-track:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s cubic-bezier(0.4, 0.0, 0.2, 1);
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        input:checked+.toggle-track {
+            background-color: var(--primary);
+        }
+
+        input:checked+.toggle-track:before {
+            transform: translateX(22px);
+        }
+
+        /* Color Swatches */
+        .color-options {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .color-swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .color-swatch.active {
+            transform: scale(1.1);
+            border-color: var(--bg-primary);
+            box-shadow: 0 0 0 2px var(--text-primary);
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.1);
+        }
+
+        /* Segmented Control */
+        .segmented-control {
+            background: var(--bg-tertiary);
+            padding: 4px;
+            border-radius: var(--radius-md);
+            display: inline-flex;
+        }
+
+        .segmented-btn {
+            padding: 6px 16px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .segmented-btn.active {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Storage Meter */
+        .storage-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-top: 1rem;
+        }
+
+        .storage-meter {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            margin: 0.75rem 0;
+            overflow: hidden;
+        }
+
+        .storage-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        /* Danger Zone */
+        .danger-zone {
+            border: 1px solid var(--danger);
+            background: #fff5f5;
+            /* Light red */
+            border-radius: var(--radius-md);
+        }
+
+        body.dark .danger-zone {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .settings-modal {
+                height: 100vh;
+                max-height: 100vh;
+                width: 100%;
+                border-radius: 0;
+            }
+
+            .settings-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+                height: calc(100vh - 70px);
+                /* Adjust for header */
+            }
+
+            .settings-sidebar {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0.75rem;
+                gap: 0.5rem;
+                border-bottom: 1px solid var(--border);
+                border-right: none;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .settings-nav-item {
+                flex: 0 0 auto;
+                padding: 0.6rem 1rem;
+                background: var(--bg-tertiary);
+                border-radius: 99px;
+                font-size: 0.875rem;
+                white-space: nowrap;
+            }
+
+            .settings-nav-item.active {
+                background: var(--primary);
+                color: white;
+            }
+
+            .settings-nav-item.active::before {
+                display: none;
+            }
+
+            .settings-section {
+                padding: 1.5rem;
+            }
+
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+                padding: 1.25rem 0;
+            }
+
+            .ios-toggle,
+            .segmented-control,
+            .color-options {
+                align-self: flex-start;
+            }
+
+            .control-wrapper {
+                width: 100%;
+            }
+
+            .control-wrapper select {
+                width: 100%;
+                font-size: 1rem;
+                /* Prevent zoom on iOS */
+            }
+
+            /* Help Modal Mobile Fixes */
+            .help-modal-content {
+                width: 100%;
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+
+            .guide-tabs {
+                padding: 0 1rem;
+                gap: 1rem;
+            }
+
+            .guide-tab {
+                padding: 0.75rem 0;
+                font-size: 0.875rem;
+            }
+
+            .guide-body {
+                padding: 1.5rem;
+            }
+
+            .help-section div[style*="grid-template-columns: 1fr 1fr"] {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+            }
+        }
+
+        /* --- New UX Components --- */
+
+        /* Custom Confirmation Modal */
+        .confirm-modal-content {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .confirm-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Tooltips */
+        .help-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            background: var(--text-secondary);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: help;
+            margin-left: 0.5rem;
+            position: relative;
+        }
+
+        .help-icon:hover {
+            background: var(--primary);
+        }
+
+        .help-icon:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-8px);
+            background: #1e293b;
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: pre-wrap;
+            width: max-content;
+            max-width: 200px;
+            text-align: center;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+        }
+
+        .help-icon:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-3px);
+            border: 5px solid transparent;
+            border-top-color: #1e293b;
+        }
+
+        /* Chart Fix */
+        .chart-container-fix {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Onboarding / Welcome Modal */
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.95), rgba(168, 85, 247, 0.95));
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .welcome-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: slideUpFade 0.6s ease-out;
+        }
+
+        .dark .welcome-card {
+            background: #1e293b;
+            color: white;
+        }
+
+        .welcome-card h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-list {
+            text-align: left;
+            margin: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .feature-item i {
+            color: var(--success);
+            font-size: 1.25rem;
+        }
+
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Help Modal (App Guide) --- */
+        .help-modal-content {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .guide-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .guide-tabs {
+            display: flex;
+            background: var(--bg-tertiary);
+            padding: 0 1.5rem;
+            gap: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+        }
+
+        .guide-tab {
+            padding: 1rem 0;
+            color: var(--text-secondary);
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .guide-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .guide-body {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        /* Shortcut Key Styling */
+        .key-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 24px;
+            padding: 0 6px;
+            height: 24px;
+            border-radius: 4px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-bottom-width: 2px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 2px;
+        }
+
+        .shortcut-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .shortcut-row:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app-root">
+        <!-- Loading Screen -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <div class="loading-text">Processing...</div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="ph-fill ph-rocket-launch"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>JobTrack Pro Ultimate</h1>
+                        <p>Your Career Command Center</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <input type="file" id="importFile" accept=".json,.csv" style="display: none;">
+                    <button class="btn-icon" onclick="document.getElementById('importFile').click()"
+                        title="Import Data">
+                        <i class="ph ph-upload"></i>
+                    </button>
+                    <button class="btn-icon" onclick="app.exportData()" title="Export Data">
+                        <i class="ph ph-download"></i>
+                    </button>
+                    <button class="btn-icon" onclick="app.openSettings()" title="Settings">
+                        <i class="ph ph-gear"></i>
+                    </button>
+                    <button class="btn-icon" onclick="app.openHelp()" title="App Guide"
+                        style="border-radius: 50%; width: 32px; height: 32px; border: 1px solid var(--border);">
+                        <i class="ph-bold ph-question"></i>
+                    </button>
+                    <button class="btn btn-primary" onclick="app.openModal()">
+                        <i class="ph ph-plus-circle"></i>
+                        New Application
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Stats Grid -->
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-card">
+                    <h3>Application Funnel</h3>
+                    <div class="chart-container">
+                        <canvas id="funnelChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>Activity Timeline (Last 30 Days)</h3>
+                    <div class="chart-container">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div class="controls-row">
+                    <div class="search-box">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" placeholder="Search companies, titles, notes..."
+                            oninput="app.handleSearch(this.value)">
+                    </div>
+
+                    <select onchange="app.handleFilter('status', this.value)">
+                        <option value="All">All Statuses</option>
+                        <option value="Applied">Applied</option>
+                        <option value="Interviewing">Interviewing</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+
+                    <select onchange="app.handleFilter('priority', this.value)">
+                        <option value="All">All Priorities</option>
+                        <option value="High">High Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+
+                    <select onchange="app.handleSort(this.value)">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="deadline">By Deadline</option>
+                        <option value="salary">Highest Salary</option>
+                    </select>
+
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" onclick="app.setView('grid')">
+                            <i class="ph ph-squares-four"></i>
+                        </button>
+                        <button class="view-btn" data-view="kanban" onclick="app.setView('kanban')">
+                            <i class="ph ph-kanban"></i>
+                        </button>
+                        <button class="view-btn" data-view="list" onclick="app.setView('list')">
+                            <i class="ph ph-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Grid View -->
+            <div id="gridView" class="job-grid"></div>
+
+            <!-- Kanban View -->
+            <div id="kanbanView" class="kanban-board hidden"></div>
+
+            <!-- List View -->
+            <div id="listView" class="list-view hidden"></div>
+        </div>
+
+        <!-- FAB -->
+        <button class="fab" onclick="app.openModal()">
+            <i class="ph ph-plus"></i>
+        </button>
+
+        <!-- Modal -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Add New Application</h2>
+                </div>
+                <form onsubmit="app.saveJob(event)">
+                    <div class="modal-body">
+                        <input type="hidden" id="jobId">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Company Name *</label>
+                                <input type="text" id="company" required placeholder="e.g. Google">
+                            </div>
+                            <div class="form-group">
+                                <label>Job Title *</label>
+                                <input type="text" id="title" required placeholder="e.g. Senior Developer">
+                            </div>
+                            <div class="form-group">
+                                <label>Status *</label>
+                                <select id="status" required>
+                                    <option value="Applied">Applied</option>
+                                    <option value="Interviewing">Interviewing</option>
+                                    <option value="Offer">Offer</option>
+                                    <option value="Rejected">Rejected</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Priority</label>
+                                <select id="priority">
+                                    <option value="Medium">Medium</option>
+                                    <option value="High">High</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Salary</label>
+                                <input type="text" id="salary" placeholder="e.g. $120,000">
+                            </div>
+                            <div class="form-group">
+                                <label>Date Applied *</label>
+                                <input type="date" id="dateApplied" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Deadline</label>
+                                <input type="date" id="deadline">
+                            </div>
+                            <div class="form-group">
+                                <label>Follow-up Date</label>
+                                <input type="date" id="followUp">
+                            </div>
+                            <div class="form-group">
+                                <label>Source</label>
+                                <input type="text" id="source" placeholder="e.g. LinkedIn">
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Name</label>
+                                <input type="text" id="contactName" placeholder="e.g. John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Email</label>
+                                <input type="email" id="contactEmail" placeholder="john@company.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Phone</label>
+                                <input type="tel" id="contactPhone" placeholder="+1 234 567 8900">
+                            </div>
+                            <div class="form-group full">
+                                <label>Tags (comma-separated)</label>
+                                <input type="text" id="tags" placeholder="remote, fulltime, javascript">
+                            </div>
+                            <div class="form-group full">
+                                <label>Notes</label>
+                                <textarea id="notes"
+                                    placeholder="Add any relevant notes, interview details, etc."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" onclick="app.closeModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="ph ph-check"></i>
+                            Save Application
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <!-- Command Palette -->
+        <div class="command-palette" id="commandPalette">
+            <div class="command-search">
+                <input type="text" id="commandInput" placeholder="Type a command or search..." autocomplete="off">
+            </div>
+            <div class="command-results" id="commandResults"></div>
+        </div>
+
+        <!-- Bulk Actions Bar -->
+        <div class="bulk-actions-bar" id="bulkActionsBar">
+            <span class="bulk-count"><span id="bulkCount">0</span> selected</span>
+            <button class="btn btn-secondary" onclick="app.bulkDeselect()">
+                <i class="ph ph-x"></i>
+                Clear Selection
+            </button>
+            <button class="btn btn-secondary" onclick="app.bulkUpdateStatus('Interviewing')">
+                <i class="ph ph-chats-circle"></i>
+                Mark as Interviewing
+            </button>
+            <button class="btn btn-secondary" onclick="app.bulkUpdateStatus('Rejected')">
+                <i class="ph ph-x-circle"></i>
+                Mark as Rejected
+            </button>
+            <button class="btn btn-primary" style="background: var(--danger)" onclick="app.bulkDelete()">
+                <i class="ph ph-trash"></i>
+                Delete Selected
+            </button>
+        </div>
+
+        <!-- Interview Focus Mode (Command Center) -->
+        <div class="focus-mode" id="focusMode">
+            <button class="btn-icon circle focus-close" onclick="app.closeFocusMode()" title="Exit Focus Mode"
+                style="background: rgba(255,255,255,0.1); color: white;">
+                <i class="ph ph-x"></i>
+            </button>
+
+            <div class="focus-layout">
+                <!-- Sidebar (Desktop Left) -->
+                <div class="focus-sidebar active" id="focusSidebar">
+                    <div class="focus-timer-container">
+                        <div class="focus-timer-display" id="focusTimer">45:00</div>
+                        <div class="timer-controls">
+                            <button class="timer-btn" onclick="app.toggleFocusTimer()" id="timerToggleBtn"
+                                title="Start/Pause Timer">
+                                <i class="ph-fill ph-play"></i>
+                            </button>
+                            <button class="timer-btn" onclick="app.resetFocusTimer()" title="Reset Timer">
+                                <i class="ph-fill ph-arrow-counter-clockwise"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="focusInfo">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Main Content (Desktop Right) -->
+                <div class="focus-main" id="focusMain">
+                    <div class="focus-notes-wrapper">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3
+                                style="margin: 0; color: var(--primary); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">
+                                Preparation & Notes</h3>
+                            <span style="font-size: 0.75rem; color: rgba(255, 255, 255, 0.4); font-style: italic;"
+                                id="saveStatus">Saved</span>
+                        </div>
+                        <textarea class="focus-notes-editor" id="focusNotesEditor"
+                            placeholder="Type your interview notes, questions to ask, and company research here... (Auto-saves instantly)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Mobile Tabs Navigation -->
+                <div class="focus-tabs">
+                    <div class="focus-tab active" onclick="app.switchFocusTab('info')" id="tabInfo">
+                        <i class="ph-fill ph-info"></i>
+                        <span>Job Info</span>
+                    </div>
+                    <div class="focus-tab" onclick="app.switchFocusTab('notes')" id="tabNotes">
+                        <i class="ph-fill ph-note-pencil"></i>
+                        <span>Notes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Settings Modal -->
+        <div class="modal-overlay" id="settingsOverlay">
+            <div class="modal settings-modal">
+                <div class="modal-header" style="padding: 1.5rem; border-bottom: 1px solid var(--border);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h2 style="font-size: 1.5rem;">Settings</h2>
+                        <button class="btn-icon" onclick="app.closeSettings()">
+                            <i class="ph ph-x"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-layout">
+                    <!-- Sidebar -->
+                    <div class="settings-sidebar">
+                        <button class="settings-nav-item active" onclick="app.switchTab('general')">
+                            <i class="ph ph-gear"></i> General
+                        </button>
+                        <button class="settings-nav-item" onclick="app.switchTab('appearance')">
+                            <i class="ph ph-palette"></i> Appearance
+                        </button>
+                        <button class="settings-nav-item" onclick="app.switchTab('workflow')">
+                            <i class="ph ph-kanban"></i> Workflow
+                        </button>
+                        <button class="settings-nav-item" onclick="app.switchTab('data')">
+                            <i class="ph ph-database"></i> Data
+                        </button>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="settings-content">
+
+                        <!-- General Section -->
+                        <div id="tab-general" class="settings-section">
+                            <h3><i class="ph ph-gear"></i> General Settings</h3>
+                            <p class="section-sub">Configure basic application preferences</p>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Currency Symbol</label>
+                                    <p>Used for salary display</p>
+                                </div>
+                                <div class="control-wrapper">
+                                    <select id="currencySelect" onchange="app.saveSettings()"
+                                        style="padding: 0.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-tertiary); color: var(--text-primary);">
+                                        <option value="USD">USD ($)</option>
+                                        <option value="EUR">EUR (€)</option>
+                                        <option value="GBP">GBP (£)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Sound Effects <span class="help-icon"
+                                            data-tooltip="Play subtle audio cues when you complete actions like saving or deleting.">?</span></label>
+                                    <p>Play sounds on actions</p>
+                                </div>
+                                <label class="ios-toggle">
+                                    <input type="checkbox" id="soundToggle" onchange="app.saveSettings()">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Appearance Section -->
+                        <div id="tab-appearance" class="settings-section" style="display: none;">
+                            <h3><i class="ph ph-palette"></i> Appearance</h3>
+                            <p class="section-sub">Customize the look and feel</p>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Dark Mode <span class="help-icon"
+                                            data-tooltip="Switch between Light and Dark themes. Pro tip: Use 'Cmd+Shift+L' to toggle instantly.">?</span></label>
+                                    <p>Switch between light and dark themes</p>
+                                </div>
+                                <label class="ios-toggle">
+                                    <input type="checkbox" id="darkModeToggle" onchange="app.toggleTheme()">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Accent Color <span class="help-icon"
+                                            data-tooltip="Choose your personal brand color. This affects buttons, active states, and charts.">?</span></label>
+                                    <p>Primary brand color</p>
+                                </div>
+                                <div class="color-options" id="accentColorPicker">
+                                    <div class="color-swatch" style="background: #6366f1"
+                                        onclick="app.setAccentColor('#6366f1', this)"></div>
+                                    <div class="color-swatch" style="background: #3b82f6"
+                                        onclick="app.setAccentColor('#3b82f6', this)"></div>
+                                    <div class="color-swatch" style="background: #10b981"
+                                        onclick="app.setAccentColor('#10b981', this)"></div>
+                                    <div class="color-swatch" style="background: #f59e0b"
+                                        onclick="app.setAccentColor('#f59e0b', this)"></div>
+                                    <div class="color-swatch" style="background: #ef4444"
+                                        onclick="app.setAccentColor('#ef4444', this)"></div>
+                                    <div class="color-swatch" style="background: #8b5cf6"
+                                        onclick="app.setAccentColor('#8b5cf6', this)"></div>
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Interface Density <span class="help-icon"
+                                            data-tooltip="Compact mode allows you to see more applications on the screen at once.">?</span></label>
+                                    <p>Adjust spacing and sizing</p>
+                                </div>
+                                <div class="segmented-control">
+                                    <button class="segmented-btn active" id="density-comfortable"
+                                        onclick="app.setDensity('comfortable')">Comfortable</button>
+                                    <button class="segmented-btn" id="density-compact"
+                                        onclick="app.setDensity('compact')">Compact</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Workflow Section -->
+                        <div id="tab-workflow" class="settings-section" style="display: none;">
+                            <h3><i class="ph ph-kanban"></i> Workflow</h3>
+                            <p class="section-sub">Optimize your productivity flow</p>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Confetti Celebrations <span class="help-icon"
+                                            data-tooltip="Trigger a fun confetti explosion when you move a job to the 'Offer' column! ICPSR">?</span></label>
+                                    <p>Show animations on offer</p>
+                                </div>
+                                <label class="ios-toggle">
+                                    <input type="checkbox" id="celebrationToggle" onchange="app.saveSettings()">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label>Reduce Motion <span class="help-icon"
+                                            data-tooltip="Minimizes animations for a faster, simpler experience. Good for accessibility.">?</span></label>
+                                    <p>Disable complex animations</p>
+                                </div>
+                                <label class="ios-toggle">
+                                    <input type="checkbox" id="motionToggle" onchange="app.setMotion(this.checked)">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Data Section -->
+                        <div id="tab-data" class="settings-section" style="display: none;">
+                            <h3><i class="ph ph-database"></i> Data Management</h3>
+                            <p class="section-sub">Manage your local storage</p>
+
+                            <div class="storage-card">
+                                <div
+                                    style="display: flex; justify-content: space-between; font-size: 0.875rem; font-weight: 600;">
+                                    <span>Storage Used</span>
+                                    <span id="storageUsageText">0 KB / 5 MB</span>
+                                </div>
+                                <div class="storage-meter">
+                                    <div class="storage-fill" id="storageMeterFill"></div>
+                                </div>
+                                <p style="font-size: 0.75rem; color: var(--text-secondary);">Your data is stored 100%
+                                    locally on this device.</p>
+                            </div>
+
+                            <div class="setting-item" style="display: block;">
+                                <label style="margin-bottom: 1rem; display: block; font-weight: 600;">Data
+                                    Actions</label>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+
+                                    <!-- JSON -->
+                                    <button class="btn btn-secondary" onclick="app.exportData()"
+                                        style="justify-content: center;">
+                                        <i class="ph ph-file-code"></i> Export JSON
+                                    </button>
+                                    <button class="btn btn-secondary"
+                                        onclick="document.getElementById('importFile').click()"
+                                        style="justify-content: center;">
+                                        <i class="ph ph-upload-simple"></i> Import JSON
+                                    </button>
+
+                                    <!-- Excel -->
+                                    <button class="btn btn-secondary" onclick="app.exportExcel()"
+                                        style="justify-content: center;">
+                                        <i class="ph ph-file-xls"></i> Export Excel
+                                    </button>
+                                    <button class="btn btn-secondary"
+                                        onclick="document.getElementById('importExcelFile').click()"
+                                        style="justify-content: center;">
+                                        <i class="ph ph-file-plus"></i> Import Excel
+                                    </button>
+
+                                    <!-- PDF -->
+                                    <button class="btn btn-primary" onclick="app.downloadPDF()"
+                                        style="grid-column: span 2; justify-content: center;">
+                                        <i class="ph ph-file-pdf"></i> Download PDF Report
+                                    </button>
+                                </div>
+                                <!-- Hidden Inputs -->
+                                <input type="file" id="importExcelFile" accept=".xlsx, .xls, .csv"
+                                    style="display: none;">
+                            </div>
+
+                            <div class="danger-zone" style="margin-top: 2rem; padding: 1.5rem;">
+                                <h4
+                                    style="color: var(--danger); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="ph-fill ph-warning"></i> Danger Zone
+                                </h4>
+                                <p style="font-size: 0.875rem; margin-bottom: 1rem; color: var(--text-secondary);">
+                                    Resetting the app will permanently delete all your job applications and settings.
+                                    This
+                                    action cannot be undone.
+                                </p>
+                                <button class="btn btn-danger" onclick="app.resetData()" style="width: 100%;">
+                                    <i class="ph ph-trash"></i> Factory Reset App
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Confirmation Modal -->
+        <div class="modal-overlay" id="confirmOverlay" style="z-index: 2000;">
+            <div class="confirm-modal-content">
+                <div style="margin-bottom: 1rem;">
+                    <i class="ph-fill ph-warning-circle" style="font-size: 3rem; color: var(--danger);"></i>
+                </div>
+                <h3 id="confirmTitle" style="margin-bottom: 0.5rem;">Are you sure?</h3>
+                <p id="confirmMessage" style="color: var(--text-secondary); margin-bottom: 1.5rem;">This action cannot
+                    be
+                    undone.</p>
+                <div class="confirm-actions">
+                    <button class="btn btn-secondary" onclick="app.closeConfirm()">Cancel</button>
+                    <button class="btn btn-danger" id="confirmBtn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal (App Guide) -->
+    <div class="modal-overlay" id="helpModal" style="z-index: 2000;">
+        <div class="help-modal-content">
+            <div class="guide-header">
+                <h3><i class="ph-fill ph-book-open" style="color: var(--primary); margin-right: 0.5rem;"></i> App Guide
+                </h3>
+                <button class="btn-icon" onclick="app.closeHelp()">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+
+            <div class="guide-tabs">
+                <div class="guide-tab active" onclick="app.switchHelpTab('basics')">The Basics</div>
+                <div class="guide-tab" onclick="app.switchHelpTab('shortcuts')">Shortcuts</div>
+                <div class="guide-tab" onclick="app.switchHelpTab('power')">Power Features</div>
+            </div>
+
+            <div class="guide-body">
+                <!-- Basics Tab -->
+                <div id="help-basics" class="help-section">
+                    <h4 style="margin-bottom: 1rem;">Getting Started</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">JobTrack Pro is designed around a
+                        simple workflow: <strong>Track, Focus, Win.</strong></p>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
+                            <h5>1. Add Applications</h5>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary);">Click <strong>New
+                                    Application</strong> or press <span class="key-badge">N</span>. Fill in the details
+                                to start tracking.</p>
+                        </div>
+                        <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md);">
+                            <h5>2. Choose Your View</h5>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                                <i class="ph-fill ph-squares-four"></i> <strong>Grid:</strong> Visual cards.<br>
+                                <i class="ph-fill ph-kanban"></i> <strong>Kanban:</strong> Drag & drop pipeline.<br>
+                                <i class="ph-fill ph-list"></i> <strong>List:</strong> Dense data view.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shortcuts Tab -->
+                <div id="help-shortcuts" class="help-section" style="display: none;">
+                    <div class="shortcut-row">
+                        <span>New Application</span>
+                        <span class="key-badge">N</span>
+                    </div>
+                    <div class="shortcut-row">
+                        <span>Command Palette</span>
+                        <div><span class="key-badge">Ctrl</span> + <span class="key-badge">K</span></div>
+                    </div>
+                    <div class="shortcut-row">
+                        <span>Bulk Selection Mode</span>
+                        <div><span class="key-badge">Ctrl</span> + <span class="key-badge">Click</span></div>
+                    </div>
+                    <div class="shortcut-row">
+                        <span>Undo / Redo</span>
+                        <div><span class="key-badge">Ctrl</span> + <span class="key-badge">Z</span> / <span
+                                class="key-badge">Y</span></div>
+                    </div>
+                    <div class="shortcut-row">
+                        <span>Close Modal</span>
+                        <span class="key-badge">Esc</span>
+                    </div>
+                </div>
+
+                <!-- Power Features Tab -->
+                <div id="help-power" class="help-section" style="display: none;">
+                    <h4 style="margin-bottom: 1rem;">Pro Tips</h4>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 1rem;">
+                        <li style="display: flex; gap: 1rem;">
+                            <i class="ph-fill ph-presentation" style="color: var(--primary); font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Focus Mode:</strong>
+                                <p style="font-size: 0.9rem; color: var(--text-secondary);">When interviewing, click
+                                    "Focus" on a job card. This opens a distraction-free view with your notes and a
+                                    cheat sheet.</p>
+                            </div>
+                        </li>
+                        <li style="display: flex; gap: 1rem;">
+                            <i class="ph-fill ph-database" style="color: var(--primary); font-size: 1.5rem;"></i>
+                            <div>
+                                <strong>Data Privacy:</strong>
+                                <p style="font-size: 0.9rem; color: var(--text-secondary);">Your data lives 100% on your
+                                    device. Use <strong>Settings > Data</strong> to export JSON backups or Excel sheets.
+                                </p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Modal (Onboarding) -->
+    <div class="welcome-modal hidden" id="welcomeOverlay">
+        <div class="welcome-card">
+            <h1>Welcome to JobTrack Pro</h1>
+            <p style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2rem;">
+                The ultimate tool to organize your job search and win your dream offer.
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-item">
+                    <i class="ph-fill ph-check-circle"></i>
+                    <span>Track applications in Grid, Kanban, or List view</span>
+                </div>
+                <div class="feature-item">
+                    <i class="ph-fill ph-lightning"></i>
+                    <span>Press <strong>Cmd+K</strong> to access everything instantly</span>
+                </div>
+                <div class="feature-item">
+                    <i class="ph-fill ph-chart-bar"></i>
+                    <span>Visualize your progress with real-time analytics</span>
+                </div>
+                <div class="feature-item">
+                    <i class="ph-fill ph-files"></i>
+                    <span>Export to Excel & PDF to share your updates</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="app.dismissOnboarding()"
+                style="width: 100%; justify-content: center; padding: 1rem; font-size: 1.1rem;">
+                Start Tracking <i class="ph-bold ph-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const app = {
+            data: [],
+            settings: {
+                currency: 'USD',
+                celebrations: true,
+                density: 'comfortable',
+                accentColor: '#6366f1',
+                darkMode: false,
+                soundEnabled: true,
+                reduceMotion: false
+            },
+            history: [],
+            historyIndex: -1,
+            filter: { status: 'All', priority: 'All' },
+            search: '',
+            sort: 'newest',
+            view: 'grid',
+            charts: {},
+
+            // --- Focus Mode State ---
+            focusTimerInterval: null,
+            focusTimerSeconds: 45 * 60,
+            currentFocusJobId: null,
+
+            // --- UX Methods ---
+            confirm(title, message, callback) {
+                document.getElementById('confirmTitle').textContent = title;
+                document.getElementById('confirmMessage').textContent = message;
+                document.getElementById('confirmBtn').onclick = () => {
+                    callback();
+                    this.closeConfirm();
+                };
+                document.getElementById('confirmOverlay').classList.add('active');
+            },
+
+            closeConfirm() {
+                document.getElementById('confirmOverlay').classList.remove('active');
+            },
+
+            checkOnboarding() {
+                if (!localStorage.getItem('jobtrack_onboarded')) {
+                    document.getElementById('welcomeOverlay').classList.remove('hidden');
+                }
+            },
+
+            dismissOnboarding() {
+                localStorage.setItem('jobtrack_onboarded', 'true');
+                document.getElementById('welcomeOverlay').classList.add('hidden');
+                this.toast('You are all set! Press Cmd+K to start.', 'success');
+            },
+
+            init() {
+                this.checkOnboarding();
+                this.loadData();
+                this.loadSettings(); // Loads theme, density, accent
+                this.initCharts();
+                this.setupEventListeners();
+                this.render();
+                document.getElementById('dateApplied').valueAsDate = new Date();
+
+                // Initialize history with current state
+                this.saveHistory();
+
+                // Simulate initial load
+                this.setLoading(true);
+                setTimeout(() => this.setLoading(false), 800);
+            },
+
+            setLoading(isLoading, text = 'Processing...') {
+                const overlay = document.getElementById('loadingOverlay');
+                const textEl = overlay.querySelector('.loading-text');
+                textEl.textContent = text;
+                if (isLoading) {
+                    overlay.classList.remove('hidden');
+                } else {
+                    overlay.classList.add('hidden');
+                }
+            },
+
+            openSettings() {
+                document.getElementById('settingsOverlay').classList.add('active');
+                this.updateStorageMeter();
+                this.switchTab('general'); // Default to general
+            },
+
+            closeSettings() {
+                document.getElementById('settingsOverlay').classList.remove('active');
+            },
+
+            // --- Interview Focus Mode (Command Center) ---
+            openFocusMode(job) {
+                this.currentFocusJobId = job.id;
+                const focusMode = document.getElementById('focusMode');
+                const infoContainer = document.getElementById('focusInfo');
+                const notesEditor = document.getElementById('focusNotesEditor');
+
+                // Reset State
+                this.resetFocusTimer();
+                this.switchFocusTab('info');
+
+                // Populate Info
+                infoContainer.innerHTML = `
+                    <div class="focus-company">${this.escape(job.company)}</div>
+                    <div class="focus-title">${this.escape(job.title)}</div>
+                    
+                    <div class="focus-info-card">
+                        <h4>Application Status</h4>
+                        <div style="color: var(--primary); font-weight: 700;">${job.status}</div>
+                    </div>
+
+                    ${job.salary ? `
+                    <div class="focus-info-card">
+                        <h4>Target Salary</h4>
+                        <div style="font-weight: 600;">${this.formatCurrency(job.salary)}</div>
+                    </div>` : ''}
+
+                    <div class="focus-info-card">
+                        <h4>Timeline</h4>
+                        <div style="font-size: 0.9rem;">
+                            Applied: ${this.formatDate(job.date)}<br>
+                            ${job.deadline ? `Deadline: ${this.formatDate(job.deadline)}` : ''}
+                        </div>
+                    </div>
+
+                    ${job.contactName ? `
+                    <div class="focus-info-card">
+                        <h4>Point of Contact</h4>
+                        <div style="font-size: 0.9rem;">
+                            <strong>${this.escape(job.contactName)}</strong><br>
+                            ${job.contactEmail ? `<i class="ph ph-envelope"></i> ${this.escape(job.contactEmail)}<br>` : ''}
+                            ${job.contactPhone ? `<i class="ph ph-phone"></i> ${this.escape(job.contactPhone)}` : ''}
+                        </div>
+                    </div>` : ''}
+
+                    ${job.source ? `
+                    <div class="focus-info-card">
+                        <h4>Source</h4>
+                        <div style="font-size: 0.9rem;">${this.escape(job.source)}</div>
+                    </div>` : ''}
+                `;
+
+                // Populate Notes
+                notesEditor.value = job.notes || '';
+
+                // Show Mode
+                focusMode.classList.add('active');
+
+                // Auto-scroll to top
+                document.getElementById('focusSidebar').scrollTop = 0;
+                document.querySelector('.focus-notes-wrapper').scrollTop = 0;
+
+                // Bind Editor Auto-save
+                notesEditor.oninput = () => {
+                    const status = document.getElementById('saveStatus');
+                    status.textContent = 'Saving...';
+
+                    const jobToUpdate = this.data.find(j => j.id === this.currentFocusJobId);
+                    if (jobToUpdate) {
+                        jobToUpdate.notes = notesEditor.value;
+                        this.saveData();
+                        setTimeout(() => status.textContent = 'Saved', 1000);
+                    }
+                };
+            },
+
+            closeFocusMode() {
+                this.pauseFocusTimer();
+                document.getElementById('focusMode').classList.remove('active');
+                this.currentFocusJobId = null;
+                this.render(); // Refresh grid in case notes changed
+            },
+
+            // Timer Logic
+            toggleFocusTimer() {
+                const btn = document.getElementById('timerToggleBtn');
+                if (this.focusTimerInterval) {
+                    this.pauseFocusTimer();
+                    btn.innerHTML = '<i class="ph-fill ph-play"></i>';
+                } else {
+                    this.startFocusTimer();
+                    btn.innerHTML = '<i class="ph-fill ph-pause"></i>';
+                }
+            },
+
+            startFocusTimer() {
+                if (this.focusTimerInterval) return;
+                this.focusTimerInterval = setInterval(() => {
+                    this.focusTimerSeconds--;
+                    this.updateFocusTimerDisplay();
+                    if (this.focusTimerSeconds <= 0) {
+                        this.pauseFocusTimer();
+                        this.toast('Interview Time is Up!', 'info');
+                    }
+                }, 1000);
+            },
+
+            pauseFocusTimer() {
+                clearInterval(this.focusTimerInterval);
+                this.focusTimerInterval = null;
+            },
+
+            resetFocusTimer() {
+                this.pauseFocusTimer();
+                this.focusTimerSeconds = 45 * 60;
+                this.updateFocusTimerDisplay();
+                const btn = document.getElementById('timerToggleBtn');
+                if (btn) btn.innerHTML = '<i class="ph-fill ph-play"></i>';
+            },
+
+            updateFocusTimerDisplay() {
+                const mins = Math.floor(this.focusTimerSeconds / 60);
+                const secs = this.focusTimerSeconds % 60;
+                document.getElementById('focusTimer').textContent =
+                    `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            },
+
+            // Mobile Tabs
+            switchFocusTab(tab) {
+                const sidebar = document.getElementById('focusSidebar');
+                const main = document.getElementById('focusMain');
+                const tabInfo = document.getElementById('tabInfo');
+                const tabNotes = document.getElementById('tabNotes');
+
+                if (tab === 'info') {
+                    sidebar.classList.add('active');
+                    main.classList.remove('active');
+                    tabInfo.classList.add('active');
+                    tabNotes.classList.remove('active');
+                } else {
+                    sidebar.classList.remove('active');
+                    main.classList.add('active');
+                    tabInfo.classList.remove('active');
+                    tabNotes.classList.add('active');
+                }
+            },
+
+            formatDate(dateStr) {
+                if (!dateStr) return '-';
+                return new Date(dateStr).toLocaleDateString('en-US', {
+                    month: 'short', day: 'numeric', year: 'numeric'
+                });
+            },
+
+            // --- Help Guide Logic ---
+            openHelp() {
+                document.getElementById('helpModal').classList.add('active');
+            },
+
+            closeHelp() {
+                document.getElementById('helpModal').classList.remove('active');
+            },
+
+            switchHelpTab(tabName) {
+                // Tabs
+                document.querySelectorAll('.guide-tab').forEach(t => t.classList.remove('active'));
+                event.target.classList.add('active');
+
+                // Content
+                document.querySelectorAll('.help-section').forEach(el => el.style.display = 'none');
+                document.getElementById(`help-${tabName}`).style.display = 'block';
+            },
+
+            switchTab(tabName) {
+                // Sidebar Active State
+                document.querySelectorAll('.settings-nav-item').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.textContent.toLowerCase().includes(tabName)) btn.classList.add('active');
+                });
+
+                // Content Visibility through display none/block to allow simple transition logic if desired, 
+                // but utilizing the layout's direct rendering is cleaner.
+                // Reset standard tab logic
+                document.querySelectorAll('.settings-section').forEach(el => el.style.display = 'none');
+
+                const target = document.getElementById(`tab-${tabName}`);
+                if (target) {
+                    target.style.display = 'block';
+                    // Animation trigger
+                    target.style.animation = 'none';
+                    target.offsetHeight;
+                    target.style.animation = 'fadeIn 0.3s ease';
+                }
+            },
+
+            loadSettings() {
+                const saved = localStorage.getItem('jobtrack_settings');
+                if (saved) {
+                    this.settings = { ...this.settings, ...JSON.parse(saved) };
+                } else {
+                    // Initial load: check system preference
+                    const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    this.settings.darkMode = sysDark;
+                }
+
+                // Apply Theme
+                if (this.settings.darkMode) {
+                    document.body.classList.add('dark');
+                } else {
+                    document.body.classList.remove('dark');
+                }
+
+                // Apply UI State
+                const darkModeToggle = document.getElementById('darkModeToggle');
+                if (darkModeToggle) darkModeToggle.checked = this.settings.darkMode;
+
+                const currencySelect = document.getElementById('currencySelect');
+                if (currencySelect) currencySelect.value = this.settings.currency;
+
+                const celebrationToggle = document.getElementById('celebrationToggle');
+                if (celebrationToggle) celebrationToggle.checked = this.settings.celebrations;
+
+                const motionToggle = document.getElementById('motionToggle');
+                if (motionToggle) motionToggle.checked = this.settings.reduceMotion;
+
+                const soundToggle = document.getElementById('soundToggle');
+                if (soundToggle) soundToggle.checked = this.settings.soundEnabled;
+
+                this.setDensity(this.settings.density, false);
+                this.setAccentColor(this.settings.accentColor, null, false);
+            },
+
+            saveSettings() {
+                this.settings.currency = document.getElementById('currencySelect').value;
+                this.settings.celebrations = document.getElementById('celebrationToggle').checked;
+                this.settings.soundEnabled = document.getElementById('soundToggle').checked;
+
+                localStorage.setItem('jobtrack_settings', JSON.stringify(this.settings));
+
+                // Trigger reactivity
+                this.render();
+            },
+
+            toggleTheme() {
+                this.settings.darkMode = !this.settings.darkMode;
+                if (this.settings.darkMode) {
+                    document.body.classList.add('dark');
+                } else {
+                    document.body.classList.remove('dark');
+                }
+                this.saveSettings();
+            },
+
+            formatCurrency(amountInput) {
+                // Ensure input is a number
+                const num = parseFloat(String(amountInput).replace(/[^0-9.-]+/g, ""));
+                if (isNaN(num)) return amountInput || '-';
+
+                const currency = this.settings.currency || 'USD';
+                let locale = 'en-US';
+
+                if (currency === 'EUR') locale = 'de-DE';
+                if (currency === 'GBP') locale = 'en-GB';
+
+                return new Intl.NumberFormat(locale, {
+                    style: 'currency',
+                    currency: currency,
+                    maximumFractionDigits: 0
+                }).format(num);
+            },
+
+            setAccentColor(color, element, save = true) {
+                this.settings.accentColor = color;
+                document.documentElement.style.setProperty('--primary', color);
+
+                // Update swatches UI
+                document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
+                if (element) {
+                    element.classList.add('active');
+                } else {
+                    // Find by color
+                    const swatch = Array.from(document.querySelectorAll('.color-swatch')).find(el => {
+                        // Normalize rgb/hex comparison is hard, simplified check:
+                        return el.style.background.includes(color) || (el.getAttribute('style') || '').includes(color);
+                    });
+                    if (swatch) swatch.classList.add('active');
+                }
+
+                if (save) this.saveSettings();
+            },
+
+            setDensity(val, save = true) {
+                this.settings.density = val;
+
+                // Segmented Control UI
+                document.querySelectorAll('.segmented-btn').forEach(btn => btn.classList.remove('active'));
+                const activeBtn = document.getElementById(`density-${val}`);
+                if (activeBtn) activeBtn.classList.add('active');
+
+                // CSS Variables
+                if (val === 'compact') {
+                    document.documentElement.style.setProperty('--radius-lg', '0.5rem');
+                    document.documentElement.style.setProperty('--radius-md', '0.25rem');
+                    document.body.classList.add('compact');
+                } else {
+                    document.documentElement.style.removeProperty('--radius-lg');
+                    document.documentElement.style.removeProperty('--radius-md');
+                    document.body.classList.remove('compact');
+                }
+
+                if (save) this.saveSettings();
+            },
+
+            setMotion(reduced) {
+                this.settings.reduceMotion = reduced;
+                this.saveSettings();
+            },
+
+            updateStorageMeter() {
+                const dataSize = new Blob([localStorage.getItem('jobtrack_ultimate') || '']).size;
+                const settingsSize = new Blob([localStorage.getItem('jobtrack_settings') || '']).size;
+                const totalBytes = dataSize + settingsSize;
+                const percent = Math.min((totalBytes / 5000000) * 100, 100); // 5MB limit approximation
+
+                const mb = (totalBytes / 1024 / 1024).toFixed(2);
+                const kb = (totalBytes / 1024).toFixed(1);
+
+                document.getElementById('storageUsageText').textContent = totalBytes > 1024 * 1024 ? `${mb} MB / 5 MB` : `${kb} KB / 5 MB`;
+                document.getElementById('storageMeterFill').style.width = `${percent}%`;
+
+                // Change color if getting full
+                if (percent > 90) document.getElementById('storageMeterFill').style.background = 'var(--danger)';
+                else document.getElementById('storageMeterFill').style.background = 'var(--primary)';
+            },
+
+            resetData() {
+                this.confirm(
+                    'Factory Reset',
+                    'This will delete all your data permanently. Are you sure?',
+                    () => {
+                        localStorage.removeItem('jobtrack_ultimate');
+                        this.data = [];
+                        this.render();
+                        this.toast('App reset successfully', 'success');
+                        this.closeSettings();
+                        this.updateStorageMeter();
+                    }
+                );
+            },
+
+            loadData() {
+                const stored = localStorage.getItem('jobtrack_ultimate');
+                if (stored) {
+                    this.data = JSON.parse(stored);
+                    // Migrate old data
+                    this.data = this.data.map(job => ({
+                        ...job,
+                        priority: job.priority || 'Medium',
+                        tags: job.tags || [],
+                        deadline: job.deadline || '',
+                        followUp: job.followUp || '',
+                        source: job.source || '',
+                        contact: job.contact || {},
+                        createdAt: job.createdAt || job.date || new Date().toISOString(),
+                        updatedAt: job.updatedAt || new Date().toISOString()
+                    }));
+                }
+            },
+
+            saveData() {
+                localStorage.setItem('jobtrack_ultimate', JSON.stringify(this.data));
+                this.render();
+            },
+
+            setupEventListeners() {
+                document.getElementById('importFile').addEventListener('change', (e) => this.importData(e));
+                document.getElementById('settingsOverlay').addEventListener('click', (e) => {
+                    if (e.target.id === 'settingsOverlay') this.closeSettings();
+                });
+                document.getElementById('modalOverlay').addEventListener('click', (e) => {
+                    if (e.target.id === 'modalOverlay') this.closeModal();
+                });
+                document.getElementById('helpModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'helpModal') this.closeHelp();
+                });
+
+                // Enhanced keyboard shortcuts
+                document.addEventListener('keydown', (e) => {
+                    // ESC - Close modals/palettes
+                    if (e.key === 'Escape') {
+                        this.closeModal();
+                        this.closeCommandPalette();
+                        this.closeFocusMode();
+                    }
+
+                    // Cmd+K / Ctrl+K - Open Command Palette
+                    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                        e.preventDefault();
+                        this.toggleCommandPalette();
+                    }
+
+                    // Ctrl+Z - Undo
+                    if ((e.metaKey || e.ctrlKey) && e.key === 'z' && !e.shiftKey) {
+                        e.preventDefault();
+                        this.undo();
+                    }
+
+                    // Ctrl+Shift+Z or Ctrl+Y - Redo
+                    if (((e.metaKey || e.ctrlKey) && e.shiftKey && e.key === 'z') ||
+                        ((e.metaKey || e.ctrlKey) && e.key === 'y')) {
+                        e.preventDefault();
+                        this.redo();
+                    }
+
+                    // N - New application (when not typing)
+                    if (e.key === 'n' && !e.target.matches('input, textarea')) {
+                        this.openModal();
+                    }
+
+                    // B - Toggle bulk selection mode (when not typing)
+                    if (e.key === 'b' && !e.target.matches('input, textarea')) {
+                        this.toggleBulkMode();
+                    }
+                });
+
+                // Command Palette input
+                document.getElementById('commandInput').addEventListener('input', (e) => {
+                    this.handleCommandSearch(e.target.value);
+                });
+
+                // Click outside command palette to close
+                document.getElementById('commandPalette').addEventListener('click', (e) => {
+                    if (e.target.id === 'commandPalette') this.closeCommandPalette();
+                });
+
+                // Company name change - check for duplicates
+                document.getElementById('company').addEventListener('input', (e) => {
+                    this.checkDuplicates(e.target.value, document.getElementById('title').value);
+                });
+
+                document.getElementById('title').addEventListener('input', (e) => {
+                    this.checkDuplicates(document.getElementById('company').value, e.target.value);
+                });
+
+                // Excel Import Listener
+                document.getElementById('importExcelFile').addEventListener('change', (e) => this.importExcel(e));
+            },
+
+            // --- Data Management ---
+
+            exportData() {
+                const dataStr = JSON.stringify(this.data, null, 2);
+                const blob = new Blob([dataStr], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `jobtrack_backup_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            },
+
+            importData(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const imported = JSON.parse(e.target.result);
+                        if (Array.isArray(imported)) {
+                            // Merge strategy: Add new, ignore duplicates by ID
+                            const currentIds = new Set(this.data.map(j => j.id));
+                            let added = 0;
+                            imported.forEach(job => {
+                                if (!currentIds.has(job.id)) {
+                                    this.data.push(job);
+                                    added++;
+                                }
+                            });
+                            this.saveData();
+                            this.toast(`Imported ${added} applications`, 'success');
+                            this.updateStorageMeter();
+                        }
+                    } catch (err) {
+                        this.toast('Invalid backup file', 'error');
+                    }
+                };
+                reader.readAsText(file);
+                event.target.value = ''; // Reset input
+            },
+
+            exportExcel() {
+                try {
+                    // map data to flat structure
+                    const exportData = this.data.map(job => ({
+                        Company: job.company,
+                        Title: job.title,
+                        Status: job.status,
+                        Priority: job.priority,
+                        Salary: job.salary ? this.parseSalary(job.salary) : '', // export number
+                        DateApplied: job.date ? new Date(job.date).toLocaleDateString() : '',
+                        Deadline: job.deadline ? new Date(job.deadline).toLocaleDateString() : '',
+                        Source: job.source,
+                        Tags: (job.tags || []).join(', '),
+                        Notes: job.notes
+                    }));
+
+                    const ws = XLSX.utils.json_to_sheet(exportData);
+                    const wb = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(wb, ws, "Applications");
+                    XLSX.writeFile(wb, `JobTrack_Export_${new Date().toISOString().split('T')[0]}.xlsx`);
+                    this.toast('Excel export downloaded', 'success');
+                } catch (e) {
+                    console.error(e);
+                    this.toast('Error exporting Excel', 'error');
+                }
+            },
+
+            importExcel(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array' });
+                        const firstSheetName = workbook.SheetNames[0];
+                        const worksheet = workbook.Sheets[firstSheetName];
+                        const json = XLSX.utils.sheet_to_json(worksheet);
+
+                        let added = 0;
+                        json.forEach(row => {
+                            // Validation
+                            if (!row.Company || !row.Title) return;
+
+                            const job = {
+                                id: Date.now().toString() + Math.random().toString(36).substr(2, 5),
+                                company: row.Company,
+                                title: row.Title,
+                                status: row.Status || 'Applied',
+                                priority: row.Priority || 'Medium',
+                                salary: row.Salary ? row.Salary.toString() : '',
+                                date: row.DateApplied ? new Date(row.DateApplied).toISOString() : new Date().toISOString(),
+                                deadline: row.Deadline ? new Date(row.Deadline).toISOString() : '',
+                                tags: row.Tags ? row.Tags.split(',').map(s => s.trim()) : [],
+                                notes: row.Notes || '',
+                                createdAt: new Date().toISOString(),
+                                updatedAt: new Date().toISOString()
+                            };
+                            this.data.unshift(job);
+                            added++;
+                        });
+
+                        this.saveData();
+                        this.toast(`Imported ${added} jobs from Excel`, 'success');
+                        this.updateStorageMeter();
+                    } catch (err) {
+                        console.error(err);
+                        this.toast('Error reading Excel file function', 'error');
+                    }
+                };
+                reader.readAsArrayBuffer(file);
+                event.target.value = '';
+            },
+
+            downloadPDF() {
+                const stats = {
+                    total: this.data.length,
+                    offers: this.data.filter(j => j.status === 'Offer').length,
+                    rejected: this.data.filter(j => j.status === 'Rejected').length,
+                    avgSalary: this.data.reduce((acc, j) => acc + this.parseSalary(j.salary), 0) / (this.data.filter(j => j.salary).length || 1)
+                };
+
+                // Get Chart Image
+                const chartImg = document.getElementById('funnelChart').toDataURL("image/png");
+
+                const content = `
+                    <div style="font-family: sans-serif; padding: 40px; color: #1e293b;">
+                        <header style="border-bottom: 2px solid #6366f1; padding-bottom: 20px; margin-bottom: 30px;">
+                            <h1 style="color: #6366f1; margin: 0;">JobTrack Pro - Career Report</h1>
+                            <p style="color: #64748b; margin: 5px 0 0;">Generated on ${new Date().toLocaleDateString()}</p>
+                        </header>
+
+                        <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+                            <div style="flex: 1; background: #f8fafc; padding: 20px; border-radius: 8px;">
+                                <h3 style="margin: 0 0 10px;">Summary</h3>
+                                <p style="margin: 5px 0;"><strong>Total Applications:</strong> ${stats.total}</p>
+                                <p style="margin: 5px 0;"><strong>Offers Received:</strong> ${stats.offers}</p>
+                                <p style="margin: 5px 0;"><strong>Average Salary:</strong> ${this.formatCurrency(Math.round(stats.avgSalary))}</p>
+                            </div>
+                            <div style="flex: 1; text-align: center;">
+                                <img src="${chartImg}" style="max-height: 150px; width: auto;" />
+                            </div>
+                        </div>
+
+                        <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                            <thead>
+                                <tr style="background: #e2e8f0; text-align: left;">
+                                    <th style="padding: 10px; border: 1px solid #cbd5e1;">Company</th>
+                                    <th style="padding: 10px; border: 1px solid #cbd5e1;">Title</th>
+                                    <th style="padding: 10px; border: 1px solid #cbd5e1;">Status</th>
+                                    <th style="padding: 10px; border: 1px solid #cbd5e1;">Date</th>
+                                    <th style="padding: 10px; border: 1px solid #cbd5e1;">Salary</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${this.data.slice(0, 50).map(job => `
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid #cbd5e1;">${job.company}</td>
+                                        <td style="padding: 8px; border: 1px solid #cbd5e1;">${job.title}</td>
+                                        <td style="padding: 8px; border: 1px solid #cbd5e1;">${job.status}</td>
+                                        <td style="padding: 8px; border: 1px solid #cbd5e1;">${new Date(job.date).toLocaleDateString()}</td>
+                                        <td style="padding: 8px; border: 1px solid #cbd5e1;">${job.salary ? this.formatCurrency(job.salary) : '-'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        ${this.data.length > 50 ? '<p style="font-size: 10px; color: #64748b; margin-top: 10px;">* Showing recent 50 applications</p>' : ''}
+                    </div>
+                `;
+
+                const element = document.createElement('div');
+                element.innerHTML = content;
+
+                const opt = {
+                    margin: 0,
+                    filename: `Career_Report_${new Date().toISOString().split('T')[0]}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                };
+
+                html2pdf().set(opt).from(element).save();
+                this.toast('Generating PDF...', 'info');
+            },
+
+            toggleTheme() {
+                this.settings.darkMode = !this.settings.darkMode;
+                if (this.settings.darkMode) {
+                    document.body.classList.add('dark');
+                } else {
+                    document.body.classList.remove('dark');
+                }
+                this.saveSettings();
+                this.renderCommands();
+            },
+
+            loadTheme() {
+                // Deprecated in favor of loadSettings, keeping empty or removing if possible
+                // to avoid double initialization.
+            },
+
+            setView(view) {
+                this.view = view;
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.view === view);
+                });
+
+                document.getElementById('gridView').classList.toggle('hidden', view !== 'grid');
+                document.getElementById('kanbanView').classList.toggle('hidden', view !== 'kanban');
+                document.getElementById('listView').classList.toggle('hidden', view !== 'list');
+
+                this.renderJobs();
+            },
+
+            openModal(job = null) {
+                const modal = document.getElementById('modalOverlay');
+                const title = document.getElementById('modalTitle');
+
+                if (job) {
+                    title.textContent = 'Edit Application';
+                    document.getElementById('jobId').value = job.id;
+                    document.getElementById('company').value = job.company;
+                    document.getElementById('title').value = job.title;
+                    document.getElementById('status').value = job.status;
+                    document.getElementById('priority').value = job.priority || 'Medium';
+                    document.getElementById('salary').value = job.salary || '';
+                    document.getElementById('dateApplied').value = job.date;
+                    document.getElementById('deadline').value = job.deadline || '';
+                    document.getElementById('followUp').value = job.followUp || '';
+                    document.getElementById('source').value = job.source || '';
+                    document.getElementById('contactName').value = job.contact?.name || '';
+                    document.getElementById('contactEmail').value = job.contact?.email || '';
+                    document.getElementById('contactPhone').value = job.contact?.phone || '';
+                    document.getElementById('tags').value = (job.tags || []).join(', ');
+                    document.getElementById('notes').value = job.notes || '';
+                } else {
+                    title.textContent = 'Add New Application';
+                    document.getElementById('jobId').value = '';
+                    document.querySelectorAll('#modalOverlay input, #modalOverlay textarea, #modalOverlay select').forEach(el => {
+                        if (el.type !== 'hidden') el.value = '';
+                    });
+                    document.getElementById('status').value = 'Applied';
+                    document.getElementById('priority').value = 'Medium';
+                    document.getElementById('dateApplied').valueAsDate = new Date();
+                }
+
+                modal.classList.add('active');
+            },
+
+            closeModal() {
+                document.getElementById('modalOverlay').classList.remove('active');
+            },
+
+            saveJob(e) {
+                e.preventDefault();
+                this.saveHistory(); // Save for undo
+
+                const id = document.getElementById('jobId').value;
+                const tags = document.getElementById('tags').value.split(',').map(t => t.trim()).filter(t => t);
+
+                const job = {
+                    id: id || Date.now().toString(),
+                    company: document.getElementById('company').value,
+                    title: document.getElementById('title').value,
+                    status: document.getElementById('status').value,
+                    priority: document.getElementById('priority').value,
+                    salary: document.getElementById('salary').value,
+                    date: document.getElementById('dateApplied').value,
+                    deadline: document.getElementById('deadline').value,
+                    followUp: document.getElementById('followUp').value,
+                    source: document.getElementById('source').value,
+                    contact: {
+                        name: document.getElementById('contactName').value,
+                        email: document.getElementById('contactEmail').value,
+                        phone: document.getElementById('contactPhone').value
+                    },
+                    tags,
+                    notes: document.getElementById('notes').value,
+                    createdAt: id ? this.data.find(j => j.id === id)?.createdAt : new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                };
+
+                if (id) {
+                    const index = this.data.findIndex(j => j.id === id);
+                    const oldStatus = this.data[index]?.status;
+                    this.data[index] = job;
+                    this.toast('Application updated successfully', 'success');
+
+                    // Show rejection resilience if status changed to Rejected
+                    if (oldStatus !== 'Rejected' && job.status === 'Rejected') {
+                        this.showRejectionResilience();
+                    }
+                } else {
+                    this.data.unshift(job);
+                    this.toast('Application added successfully', 'success');
+                }
+
+                this.saveData();
+                this.closeModal();
+            },
+
+            deleteJob(id) {
+                this.confirm(
+                    'Delete Application?',
+                    'Are you sure you want to delete this application?',
+                    () => {
+                        this.saveHistory(); // Save for undo
+                        this.data = this.data.filter(j => j.id !== id);
+                        this.saveData();
+                        this.toast('Application deleted', 'success');
+                    }
+                );
+            },
+
+            handleSearch(value) {
+                this.search = value.toLowerCase();
+                this.renderJobs();
+            },
+
+            handleFilter(type, value) {
+                this.filter[type] = value;
+                this.renderJobs();
+            },
+
+            handleSort(value) {
+                this.sort = value;
+                this.renderJobs();
+            },
+
+            getFilteredData() {
+                return this.data.filter(job => {
+                    const matchesStatus = this.filter.status === 'All' || job.status === this.filter.status;
+                    const matchesPriority = this.filter.priority === 'All' || job.priority === this.filter.priority;
+                    const matchesSearch = !this.search ||
+                        job.company.toLowerCase().includes(this.search) ||
+                        job.title.toLowerCase().includes(this.search) ||
+                        (job.notes || '').toLowerCase().includes(this.search) ||
+                        (job.tags || []).some(tag => tag.toLowerCase().includes(this.search));
+
+                    return matchesStatus && matchesPriority && matchesSearch;
+                }).sort((a, b) => {
+                    switch (this.sort) {
+                        case 'newest': return new Date(b.date) - new Date(a.date);
+                        case 'oldest': return new Date(a.date) - new Date(b.date);
+                        case 'deadline': return (a.deadline || '9999') > (b.deadline || '9999') ? 1 : -1;
+                        case 'salary': return this.parseSalary(b.salary) - this.parseSalary(a.salary);
+                        default: return 0;
+                    }
+                });
+            },
+
+            parseSalary(str) {
+                return parseInt((str || '').replace(/[^0-9]/g, '')) || 0;
+            },
+
+            // --- Animation Utilities ---
+
+            animateStagger(selector) {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                const elements = document.querySelectorAll(selector);
+                elements.forEach((el, index) => {
+                    // Reset animation to allow re-triggering
+                    el.style.animation = 'none';
+                    el.offsetHeight; /* Trigger reflow */
+
+                    el.style.animationDelay = `${index * 50}ms`;
+                    el.style.animationName = 'fadeInSlideUp';
+                    el.style.animationDuration = '0.5s';
+                    el.style.animationFillMode = 'forwards';
+                    el.classList.add('fade-item');
+                });
+            },
+
+            animateValue(obj, start, end, duration) {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    obj.innerHTML = end.toLocaleString();
+                    return;
+                }
+
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    // Ease out quart
+                    const ease = 1 - Math.pow(1 - progress, 4);
+
+                    obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString();
+
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    } else {
+                        obj.innerHTML = end.toLocaleString();
+                    }
+                };
+                window.requestAnimationFrame(step);
+            },
+
+            // --- Rendering ---
+
+            render() {
+                this.renderStats();
+                this.renderJobs();
+                this.updateCharts();
+                // Trigger stagger on initial load for any globally present fade-items
+                // but specific views handle their own staggering
+            },
+
+            renderStats() {
+                const total = this.data.length;
+                const counts = { Applied: 0, Interviewing: 0, Offer: 0, Rejected: 0 };
+
+                this.data.forEach(j => {
+                    if (counts[j.status] !== undefined) counts[j.status]++;
+                });
+
+                const responseRate = total > 0 ? Math.round(((total - counts.Rejected) / total) * 100) : 0;
+
+                const html = `
+                    <div class="stat-card fade-item">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="stat-total">0</div>
+                                <div class="stat-label">Total Applications</div>
+                            </div>
+                            <div class="stat-icon" style="background: rgba(99, 102, 241, 0.15); color: var(--primary);">
+                                <i class="ph-fill ph-briefcase"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="ph-fill ph-trend-up"></i>
+                            Track your journey
+                        </div>
+                    </div>
+
+                    <div class="stat-card fade-item">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="stat-interviewing">0</div>
+                                <div class="stat-label">Active Interviews</div>
+                            </div>
+                            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.15); color: var(--warning);">
+                                <i class="ph-fill ph-chats-circle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="ph-fill ph-check-circle"></i>
+                            ${responseRate}% response rate
+                        </div>
+                    </div>
+
+                    <div class="stat-card fade-item">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="stat-offer">0</div>
+                                <div class="stat-label">Offers Received</div>
+                            </div>
+                            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--success);">
+                                <i class="ph-fill ph-trophy"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend trend-up">
+                            <i class="ph-fill ph-sparkle"></i>
+                            ${counts.Offer > 0 ? 'Congratulations!' : 'Keep going!'}
+                        </div>
+                    </div>
+
+                    <div class="stat-card fade-item">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="stat-applied">0</div>
+                                <div class="stat-label">Pending Response</div>
+                            </div>
+                            <div class="stat-icon" style="background: rgba(59, 130, 246, 0.15); color: var(--info);">
+                                <i class="ph-fill ph-clock"></i>
+                            </div>
+                        </div>
+                        <div class="stat-trend" style="color: var(--text-secondary);">
+                            <i class="ph-fill ph-info"></i>
+                            Awaiting feedback
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('statsGrid').innerHTML = html;
+
+                // Trigger Animations
+                this.animateStagger('.stat-card');
+                this.animateValue(document.getElementById('stat-total'), 0, total, 1500);
+                this.animateValue(document.getElementById('stat-interviewing'), 0, counts.Interviewing, 1500);
+                this.animateValue(document.getElementById('stat-offer'), 0, counts.Offer, 1500);
+                this.animateValue(document.getElementById('stat-applied'), 0, counts.Applied, 1500);
+            },
+
+            renderJobs() {
+                const filtered = this.getFilteredData();
+
+                if (this.view === 'grid') this.renderGrid(filtered);
+                else if (this.view === 'kanban') this.renderKanban(filtered);
+                else if (this.view === 'list') this.renderList(filtered);
+            },
+
+            renderGrid(jobs) {
+                const grid = document.getElementById('gridView');
+
+                if (jobs.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-state">
+                            <i class="ph ph-folder-open"></i>
+                            <h3>No applications found</h3>
+                            <p>Try adjusting your filters or add a new application</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = jobs.map(job => `
+                    <div class="job-card fade-item" onclick="app.toggleJobSelection('${job.id}', event); if(!(event.ctrlKey || event.metaKey)) app.openModal(${JSON.stringify(job).replace(/"/g, '&quot;')})">
+                        <div class="job-header">
+                            <div>
+                                <div class="job-company">${this.escape(job.company)}</div>
+                                <div class="job-title">${this.escape(job.title)}</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
+                                <span class="badge badge-${job.status}">${job.status}</span>
+                                ${job.priority ? `<span class="priority-badge priority-${job.priority}">${job.priority}</span>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="job-meta">
+                            <div class="job-meta-item">
+                                <i class="ph ph-calendar"></i>
+                                ${new Date(job.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                            </div>
+                            ${job.salary ? `
+                                <div class="job-meta-item" style="color: var(--success); font-weight: 700;">
+                                    <i class="ph ph-money"></i>
+                                    ${this.formatCurrency(job.salary)}
+                                </div>
+                            ` : ''}
+                            ${job.deadline ? `
+                                <div class="job-meta-item" style="color: ${new Date(job.deadline) < new Date() ? 'var(--danger)' : 'var(--text-secondary)'};">
+                                    <i class="ph ph-alarm"></i>
+                                    Due ${new Date(job.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                                </div>
+                            ` : ''}
+                            ${job.source ? `
+                                <div class="job-meta-item">
+                                    <i class="ph ph-link"></i>
+                                    ${this.escape(job.source)}
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        ${job.tags && job.tags.length > 0 ? `
+                            <div class="job-tags">
+                                ${job.tags.map(tag => `<span class="tag">${this.escape(tag)}</span>`).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div class="job-actions" onclick="event.stopPropagation()">
+                            ${job.status === 'Interviewing' || job.notes ? `
+                                <button class="action-btn" onclick="app.openFocusMode(${JSON.stringify(job).replace(/"/g, '&quot;')})" title="Interview Focus Mode">
+                                    <i class="ph ph-presentation"></i>
+                                    Focus
+                                </button>
+                            ` : ''}
+                            <button class="action-btn" onclick="app.openModal(${JSON.stringify(job).replace(/"/g, '&quot;')})">
+                                <i class="ph ph-pencil"></i>
+                                Edit
+                            </button>
+                            <button class="action-btn delete" onclick="app.deleteJob('${job.id}')">
+                                <i class="ph ph-trash"></i>
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                this.animateStagger('.job-card.fade-item');
+            },
+
+            renderKanban(jobs) {
+                const kanban = document.getElementById('kanbanView');
+                const statuses = ['Applied', 'Interviewing', 'Offer', 'Rejected'];
+                const colors = {
+                    Applied: 'var(--info)',
+                    Interviewing: 'var(--warning)',
+                    Offer: 'var(--success)',
+                    Rejected: 'var(--danger)'
+                };
+
+                kanban.innerHTML = statuses.map(status => {
+                    const statusJobs = jobs.filter(j => j.status === status);
+                    return `
+                        <div class="kanban-column fade-item">
+                            <div class="kanban-header">
+                                <div class="kanban-title" style="color: ${colors[status]};">
+                                    ${status}
+                                </div>
+                                <div class="kanban-count">${statusJobs.length}</div>
+                            </div>
+                            <div class="kanban-cards">
+                                ${statusJobs.map(job => `
+                                    <div class="job-card" onclick="app.openModal(${JSON.stringify(job).replace(/"/g, '&quot;')})">
+                                        <div class="job-company">${this.escape(job.company)}</div>
+                                        <div class="job-title">${this.escape(job.title)}</div>
+                                        ${job.salary ? `<div style="color: var(--success); font-weight: 700; font-size: 0.875rem; margin-top: 0.5rem;">${this.formatCurrency(job.salary)}</div>` : ''}
+                                        ${job.tags && job.tags.length > 0 ? `
+                                            <div class="job-tags" style="margin-top: 0.75rem;">
+                                                ${job.tags.slice(0, 2).map(tag => `<span class="tag">${this.escape(tag)}</span>`).join('')}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                this.animateStagger('.kanban-column.fade-item');
+            },
+
+            renderList(jobs) {
+                const list = document.getElementById('listView');
+
+                if (jobs.length === 0) {
+                    list.innerHTML = `
+                        <div class="empty-state">
+                            <i class="ph ph-folder-open"></i>
+                            <h3>No applications found</h3>
+                            <p>Try adjusting your filters or add a new application</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                list.innerHTML = `
+                    <div class="list-header">
+                        <div>Company</div>
+                        <div>Title</div>
+                        <div>Status</div>
+                        <div>Priority</div>
+                        <div>Date</div>
+                        <div>Salary</div>
+                        <div></div>
+                    </div>
+                    ${jobs.map(job => `
+                        <div class="list-row fade-item" onclick="app.openModal(${JSON.stringify(job).replace(/"/g, '&quot;')})">
+                            <div style="font-weight: 700;">${this.escape(job.company)}</div>
+                            <div style="color: var(--text-secondary);">${this.escape(job.title)}</div>
+                            <div><span class="badge badge-${job.status}">${job.status}</span></div>
+                            <div>${job.priority ? `<span class="priority-badge priority-${job.priority}">${job.priority}</span>` : '-'}</div>
+                            <div style="font-size: 0.8125rem;">${new Date(job.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</div>
+                            <div style="color: var(--success); font-weight: 700;">${job.salary ? this.formatCurrency(job.salary) : '-'}</div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn-icon small" title="Focus" onclick="event.stopPropagation(); app.openFocusMode(${JSON.stringify(job).replace(/"/g, '&quot;')})">
+                                    <i class="ph ph-presentation"></i>
+                                </button>
+                                <button class="btn-icon small" title="Delete" onclick="event.stopPropagation(); app.deleteJob('${job.id}')">
+                                    <i class="ph ph-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                `;
+
+                this.animateStagger('.list-row.fade-item');
+            },
+
+            initCharts() {
+                // Chart Fix: ResizeObserver
+                const funnelParent = document.getElementById('funnelChart').parentElement;
+                const timelineParent = document.getElementById('timelineChart').parentElement;
+
+                // Add fix classes
+                funnelParent.classList.add('chart-container-fix');
+                timelineParent.classList.add('chart-container-fix');
+
+                if (window.ResizeObserver) {
+                    const resizeObserver = new ResizeObserver(() => {
+                        if (this.charts.funnel) this.charts.funnel.resize();
+                        if (this.charts.timeline) this.charts.timeline.resize();
+                    });
+                    resizeObserver.observe(funnelParent);
+                    resizeObserver.observe(timelineParent);
+                }
+
+                const ctx1 = document.getElementById('funnelChart').getContext('2d');
+                const ctx2 = document.getElementById('timelineChart').getContext('2d');
+
+                Chart.defaults.color = '#94a3b8';
+                Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.1)';
+
+                this.charts.funnel = new Chart(ctx1, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Applied', 'Interviewing', 'Offer', 'Rejected'],
+                        datasets: [{
+                            label: 'Applications',
+                            data: [0, 0, 0, 0],
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.8)',
+                                'rgba(245, 158, 11, 0.8)',
+                                'rgba(16, 185, 129, 0.8)',
+                                'rgba(239, 68, 68, 0.8)'
+                            ],
+                            borderRadius: 6,
+                            borderSkipped: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: {
+                            duration: 1500,
+                            easing: 'easeOutQuart'
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#1e293b',
+                                titleColor: '#f8fafc',
+                                bodyColor: '#cbd5e1',
+                                padding: 10,
+                                cornerRadius: 8,
+                                displayColors: false
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { precision: 0 }, grid: { display: true } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+
+                this.charts.timeline = new Chart(ctx2, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Applications',
+                            data: [],
+                            borderColor: '#6366f1',
+                            backgroundColor: 'rgba(99, 102, 241, 0.15)',
+                            borderWidth: 2,
+                            pointBackgroundColor: '#6366f1',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: {
+                            duration: 1500,
+                            easing: 'easeOutQuart'
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#1e293b',
+                                titleColor: '#f8fafc',
+                                bodyColor: '#cbd5e1',
+                                padding: 10,
+                                cornerRadius: 8,
+                                displayColors: false
+                            }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, ticks: { precision: 0 }, grid: { display: true } },
+                            x: {
+                                grid: { display: false },
+                                ticks: {
+                                    autoSkip: true,
+                                    maxTicksLimit: 10
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Initial update
+                this.updateCharts();
+            },
+
+            updateCharts() {
+                if (!this.charts.funnel || !this.charts.timeline) return;
+
+                // Funnel Data
+                const counts = { Applied: 0, Interviewing: 0, Offer: 0, Rejected: 0 };
+                this.data.forEach(j => {
+                    if (counts[j.status] !== undefined) counts[j.status]++;
+                });
+
+                this.charts.funnel.data.datasets[0].data = [counts.Applied, counts.Interviewing, counts.Offer, counts.Rejected];
+                this.charts.funnel.update();
+
+                // Timeline Data (Last 30 Days)
+                const days = 30;
+                const labels = [];
+                const data = [];
+                const now = new Date();
+
+                // Group data by date
+                const dateCounts = {};
+                this.data.forEach(j => {
+                    const dateStr = j.date; // already YYYY-MM-DD
+                    dateCounts[dateStr] = (dateCounts[dateStr] || 0) + 1;
+                });
+
+                for (let i = days; i >= 0; i--) {
+                    const d = new Date(now);
+                    d.setDate(d.getDate() - i);
+                    const dateStr = d.toISOString().split('T')[0];
+                    labels.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+                    data.push(dateCounts[dateStr] || 0);
+                }
+
+                this.charts.timeline.data.labels = labels;
+                this.charts.timeline.data.datasets[0].data = data;
+                this.charts.timeline.update();
+            },
+
+            exportData() {
+                const dataStr = JSON.stringify(this.data, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `jobtrack-export-${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                this.toast('Data exported successfully', 'success');
+            },
+
+            importData(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (Array.isArray(data)) {
+                            this.data = data;
+                            this.saveData();
+                            this.toast('Data imported successfully', 'success');
+                        } else {
+                            throw new Error('Invalid format');
+                        }
+                    } catch (err) {
+                        this.toast('Failed to import: Invalid file format', 'error');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            },
+
+            toast(message, type = 'info') {
+                const container = document.getElementById('toastContainer');
+                const toast = document.createElement('div');
+                toast.className = `toast toast-${type}`;
+
+                const icons = { success: 'check-circle', error: 'x-circle', info: 'info' };
+                toast.innerHTML = `
+                    <i class="ph-fill ph-${icons[type]}"></i>
+                    <span>${message}</span>
+                `;
+
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.animation = 'slideIn 0.3s ease reverse';
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            },
+
+            // ==== ADVANCED POWER FEATURES ====
+
+            // History stack for Undo/Redo
+            history: [],
+            historyIndex: -1,
+            selected: new Set(),
+
+            // Undo/Redo System
+            saveHistory() {
+                // Remove future history if we're in the middle
+                this.history = this.history.slice(0, this.historyIndex + 1);
+                // Add current state
+                this.history.push(JSON.parse(JSON.stringify(this.data)));
+                // Limit history to 50 states
+                if (this.history.length > 50) this.history.shift();
+                else this.historyIndex++;
+            },
+
+            undo() {
+                if (this.historyIndex > 0) {
+                    this.historyIndex--;
+                    this.data = JSON.parse(JSON.stringify(this.history[this.historyIndex]));
+                    localStorage.setItem('jobtrack_ultimate', JSON.stringify(this.data));
+                    this.render();
+
+                    const toast = document.createElement('div');
+                    toast.className = 'toast undo-toast';
+                    toast.innerHTML = `
+                        <span><i class="ph-fill ph-arrow-counter-clockwise"></i> Undo successful</span>
+                        <button onclick="app.redo()">Redo</button>
+                    `;
+                    document.getElementById('toastContainer').appendChild(toast);
+                    setTimeout(() => toast.remove(), 3000);
+                } else {
+                    this.toast('Nothing to undo', 'info');
+                }
+            },
+
+            redo() {
+                if (this.historyIndex < this.history.length - 1) {
+                    this.historyIndex++;
+                    this.data = JSON.parse(JSON.stringify(this.history[this.historyIndex]));
+                    localStorage.setItem('jobtrack_ultimate', JSON.stringify(this.data));
+                    this.render();
+                    this.toast('Redo successful', 'success');
+                } else {
+                    this.toast('Nothing to redo', 'info');
+                }
+            },
+
+            // Command Palette
+            toggleCommandPalette() {
+                const palette = document.getElementById('commandPalette');
+                const input = document.getElementById('commandInput');
+                palette.classList.toggle('active');
+                if (palette.classList.contains('active')) {
+                    input.value = '';
+                    input.focus();
+                    this.renderCommands();
+                }
+            },
+
+            closeCommandPalette() {
+                document.getElementById('commandPalette').classList.remove('active');
+            },
+
+            renderCommands(query = '') {
+                const results = document.getElementById('commandResults');
+                const commands = [
+                    { icon: 'ph-plus-circle', title: 'New Application', desc: 'Add a new job application', action: () => this.openModal(), kbd: 'N' },
+                    { icon: 'ph-squares-four', title: 'Grid View', desc: 'Switch to grid layout', action: () => this.setView('grid'), kbd: '' },
+                    { icon: 'ph-kanban', title: 'Kanban View', desc: 'Switch to board layout', action: () => this.setView('kanban'), kbd: '' },
+                    { icon: 'ph-list', title: 'List View', desc: 'Switch to table layout', action: () => this.setView('list'), kbd: '' },
+                    {
+                        icon: this.settings.darkMode ? 'ph-sun' : 'ph-moon',
+                        title: this.settings.darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode',
+                        desc: 'Change app theme',
+                        action: () => this.toggleTheme(),
+                        kbd: ''
+                    },
+                    { icon: 'ph-download', title: 'Export Data', desc: 'Download JSON backup', action: () => this.exportData(), kbd: '' },
+                    { icon: 'ph-check-square', title: 'Bulk Select Mode', desc: 'Select multiple items', action: () => this.toggleBulkMode(), kbd: 'B' },
+                ];
+
+                // Add job searches
+                if (query) {
+                    const normalizedQuery = query.toLowerCase();
+                    this.data.forEach(job => {
+                        if (job.company.toLowerCase().includes(normalizedQuery) ||
+                            job.title.toLowerCase().includes(normalizedQuery)) {
+                            commands.push({
+                                icon: 'ph-briefcase',
+                                title: `${job.company} - ${job.title}`,
+                                desc: `Open ${job.status} application`,
+                                action: () => { this.openModal(job); this.closeCommandPalette(); },
+                                kbd: ''
+                            });
+                        }
+                    });
+                }
+
+                results.innerHTML = commands.slice(0, 8).map((cmd, i) => `
+                    <div class="command-item ${i === 0 ? 'selected' : ''}" onclick="app.executeCommand(${commands.indexOf(cmd)})">
+                        <div class="command-icon"><i class="${cmd.icon}"></i></div>
+                        <div class="command-text">
+                            <h4>${cmd.title}</h4>
+                            <p>${cmd.desc}</p>
+                        </div>
+                        ${cmd.kbd ? `<span class="command-kbd">${cmd.kbd}</span>` : ''}
+                    </div>
+                `).join('');
+
+                this.commandsList = commands;
+            },
+
+            handleCommandSearch(query) {
+                this.renderCommands(query);
+            },
+
+            executeCommand(index) {
+                if (this.commandsList && this.commandsList[index]) {
+                    this.commandsList[index].action();
+                    this.closeCommandPalette();
+                }
+            },
+
+            // Bulk Selection
+            toggleBulkMode() {
+                this.selected.clear();
+                this.render();
+                this.toast('Ctrl/Cmd+click cards to select', 'info');
+            },
+
+            toggleJobSelection(jobId, event) {
+                if (event.ctrlKey || event.metaKey) {
+                    event.stopPropagation();
+                    if (this.selected.has(jobId)) {
+                        this.selected.delete(jobId);
+                    } else {
+                        this.selected.add(jobId);
+                    }
+                    this.updateBulkUI();
+                }
+            },
+
+            updateBulkUI() {
+                const bar = document.getElementById('bulkActionsBar');
+                const count = document.getElementById('bulkCount');
+
+                if (this.selected.size > 0) {
+                    bar.classList.add('active');
+                    count.textContent = this.selected.size;
+
+                    // Highlight selected cards
+                    document.querySelectorAll('.job-card').forEach(card => {
+                        const checkbox = card.querySelector('.job-checkbox');
+                        if (checkbox && this.selected.has(checkbox.dataset.id)) {
+                            card.classList.add('selected');
+                            checkbox.checked = true;
+                        } else if (checkbox) {
+                            card.classList.remove('selected');
+                            checkbox.checked = false;
+                        }
+                    });
+                } else {
+                    bar.classList.remove('active');
+                }
+            },
+
+            bulkDeselect() {
+                this.selected.clear();
+                this.updateBulkUI();
+            },
+
+            bulkUpdateStatus(status) {
+                if (confirm(`Update ${this.selected.size} applications to "${status}"?`)) {
+                    this.saveHistory();
+                    this.data = this.data.map(job => {
+                        if (this.selected.has(job.id)) {
+                            return { ...job, status, updatedAt: new Date().toISOString() };
+                        }
+                        return job;
+                    });
+
+                    // Show rejection resilience message
+                    if (status === 'Rejected' && this.selected.size > 0) {
+                        this.showRejectionResilience();
+                    }
+
+                    this.bulkDeselect();
+                    this.saveData();
+                    this.toast(`${this.selected.size} applications updated`, 'success');
+                }
+            },
+
+            bulkDelete() {
+                if (confirm(`Permanently delete ${this.selected.size} applications?`)) {
+                    this.saveHistory();
+                    const toDelete = Array.from(this.selected);
+                    this.data = this.data.filter(job => !toDelete.includes(job.id));
+                    this.bulkDeselect();
+                    this.saveData();
+                    this.toast(`${toDelete.length} applications deleted`, 'info');
+                }
+            },
+
+            // Duplicate Detection
+            checkDuplicates(company, title) {
+                if (!company || !title) return;
+
+                const existing = this.data.find(job =>
+                    job.company.toLowerCase() === company.toLowerCase() &&
+                    job.title.toLowerCase() === title.toLowerCase()
+                );
+
+                const warningEl = document.getElementById('duplicateWarning');
+                if (existing && document.getElementById('modalTitle').textContent === 'Add New Application') {
+                    if (!warningEl) {
+                        const warning = document.createElement('div');
+                        warning.id = 'duplicateWarning';
+                        warning.className = 'duplicate-warning';
+                        warning.innerHTML = `
+                            <i class="ph-fill ph-warning"></i>
+                            <div class="duplicate-warning-text">
+                                <h4>Possible Duplicate Detected</h4>
+                                <p>You already applied to <strong>${existing.company}</strong> for <strong>${existing.title}</strong> on ${new Date(existing.date).toLocaleDateString()}. Are you sure you want to create another application?</p>
+                            </div>
+                        `;
+                        document.querySelector('.modal-body').insertBefore(warning, document.querySelector('.form-grid'));
+                    }
+                } else if (warningEl) {
+                    warningEl.remove();
+                }
+            },
+
+            // Interview Focus Mode handled above in redesign
+
+
+            // Rejection Resilience
+            showRejectionResilience() {
+                const total = this.data.length;
+                const rejected = this.data.filter(j => j.status === 'Rejected').length;
+                const responseRate = total > 0 ? Math.round(((total - rejected) / total) * 100) : 0;
+
+                const messages = [
+                    `Don't be discouraged! The average successful job seeker faces 10-15 rejections before landing an offer.`,
+                    `Your response rate is ${responseRate}%, which is ${responseRate > 20 ? 'excellent!' : 'on track. Keep going!'}`,
+                    `Remember: Each "no" brings you closer to the right "yes"!`,
+                    `Every rejection is a redirection. Your perfect role is out there!`,
+                    `You've applied to ${total} positions. Persistence pays off! 💪`
+                ];
+
+                const message = messages[Math.floor(Math.random() * messages.length)];
+
+                const modal = document.createElement('div');
+                modal.className = 'modal-overlay active';
+                modal.innerHTML = `
+                    <div class="modal" style="max-width: 500px;">
+                        <div class="modal-header">
+                            <h2>🌟 Keep Your Head Up!</h2>
+                        </div>
+                        <div class="modal-body">
+                            <p style="font-size: 1.125rem; line-height: 1.8; color: var(--text-primary);">
+                                ${message}
+                            </p>
+                            <div style="margin-top: 2rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: var(--text-secondary);">Total Applications:</span>
+                                    <span style="font-weight: 700;">${total}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: var(--text-secondary);">Response Rate:</span>
+                                    <span style="font-weight: 700; color: var(--success);">${responseRate}%</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: var(--text-secondary);">Active Interviews:</span>
+                                    <span style="font-weight: 700; color: var(--warning);">${this.data.filter(j => j.status === 'Interviewing').length}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" onclick="this.closest('.modal-overlay').remove()">
+                                <i class="ph ph-heart"></i>
+                                Thank you!
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) modal.remove();
+                });
+                setTimeout(() => modal.remove(), 10000);
+            },
+
+            // Salary Normalization
+            parseSalary(str) {
+                if (!str) return 0;
+                const numbers = str.match(/\d+/g);
+                if (!numbers) return 0;
+                let value = parseInt(numbers[0]);
+                // Handle "k" notation
+                if (str.toLowerCase().includes('k')) value *= 1000;
+                return value;
+            },
+
+            getSalaryStats() {
+                const salaries = this.data
+                    .map(j => this.parseSalary(j.salary))
+                    .filter(s => s > 0);
+
+                if (salaries.length === 0) return null;
+
+                const avg = Math.round(salaries.reduce((a, b) => a + b, 0) / salaries.length);
+                const max = Math.max(...salaries);
+                const min = Math.min(...salaries);
+
+                return { avg, max, min, count: salaries.length };
+            },
+
+            escape(str) {
+                if (!str) return '';
+                return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+        };
+
+        // Initialize app
+        app.init();
+
+        // Register PWA Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(reg => console.log('Service Worker Registered!', reg.scope))
+                    .catch(err => console.log('Service Worker Registration Failed:', err));
+            });
+        }
+    </script>
+    </div>
+</body>
+
+</html>

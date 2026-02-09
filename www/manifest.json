@@ -1,0 +1,22 @@
+{
+  "name": "JobTrack Pro Ultimate",
+  "short_name": "JobTrack",
+  "start_url": "./apptracker-ultimate.html",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#4f46e5",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./jobtrack_pro_icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./jobtrack_pro_icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

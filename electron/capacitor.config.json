@@ -1,0 +1,18 @@
+{
+    "appId": "jobtrack.pro.ultimate",
+    "appName": "JobTrack Pro Ultimate",
+    "webDir": "www",
+    "bundledWebRuntime": false,
+    "server": {
+        "androidScheme": "https"
+    },
+    "plugins": {
+        "SplashScreen": {
+            "launchShowDuration": 0,
+            "backgroundColor": "#ffffff"
+        },
+        "StatusBar": {
+            "style": "DARK"
+        }
+    }
+}
